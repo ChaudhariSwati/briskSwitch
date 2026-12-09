@@ -1,0 +1,5 @@
+<svg width="180" height="44" viewBox="0 0 180 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anant Clinic">
+  <rect x="10" y="11" width="22" height="22" rx="6" stroke="currentColor" stroke-width="2"/>
+  <path d="M21 16V28M15 22H27" stroke="#FF7A00" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="42" y="26" fill="currentColor" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" letter-spacing="0.02em">ANANT CLINIC</text>
+</svg>

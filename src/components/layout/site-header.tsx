@@ -1,0 +1,262 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import * as NavigationMenu from "@radix-ui/react-navigation-menu";
+import { ArrowRight, ChevronDown, Menu, MessageCircle, Phone } from "lucide-react";
+import { BrandLogo } from "@/components/layout/brand-logo";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { navigation, siteConfig } from "@/data/site";
+import { buildWhatsAppUrl, cn } from "@/lib/utils";
+
+export function SiteHeader() {
+  const pathname = usePathname();
+  const [mobileOpen, setMobileOpen] = React.useState(false);
+
+  React.useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
+  const whatsappUrl = buildWhatsAppUrl(
+    siteConfig.contact.whatsappNumber,
+    siteConfig.contact.defaultWhatsappMessage
+  );
+
+  return (
+    <header className="border-border/70 bg-bg/92 sticky top-0 z-40 w-full border-b backdrop-blur-md">
+      <div className="container-page flex h-[74px] items-center justify-between gap-4">
+        <Link
+          href="/"
+          aria-label="Setu Solution home"
+          className="focus-visible:outline-accent rounded-md focus-visible:outline-2"
+        >
+          <BrandLogo />
+        </Link>
+
+        {/* Desktop navigation: 6 top-level items max */}
+        <NavigationMenu.Root className="relative hidden items-center lg:flex">
+          <NavigationMenu.List className="flex items-center gap-1">
+            {/* 1. Solutions mega-menu */}
+            <NavigationMenu.Item>
+              <NavigationMenu.Trigger className="group text-text-secondary hover:bg-surface-muted hover:text-text data-[state=open]:bg-surface-muted data-[state=open]:text-text inline-flex h-9 cursor-pointer items-center gap-1 rounded-[var(--radius-md)] px-3 text-sm font-medium transition-colors">
+                Solutions
+                <ChevronDown
+                  aria-hidden="true"
+                  className="h-3.5 w-3.5 transition-transform duration-150 group-data-[state=open]:rotate-180"
+                />
+              </NavigationMenu.Trigger>
+              <NavigationMenu.Content className="border-border bg-surface-elevated absolute top-full left-0 mt-2 w-[540px] rounded-[var(--radius-lg)] border p-4 shadow-[var(--shadow-lg)]">
+                <div className="mb-2 flex items-center justify-between px-2">
+                  <span className="text-text-muted text-xs font-semibold tracking-wider uppercase">
+                    Software & Services
+                  </span>
+                  <Link
+                    href="/solutions/solar-crm"
+                    className="text-accent-ink inline-flex items-center gap-1 text-xs font-semibold hover:underline"
+                  >
+                    Flagship Solar CRM <ArrowRight className="h-3 w-3" />
+                  </Link>
+                </div>
+                <ul className="grid grid-cols-2 gap-2">
+                  {navigation.solutionsMegaMenu.map((item) => (
+                    <li key={item.href}>
+                      <NavigationMenu.Link asChild>
+                        <Link
+                          href={item.href}
+                          className={cn(
+                            "hover:border-border hover:bg-surface-muted block rounded-[var(--radius-md)] border border-transparent p-3 transition-colors",
+                            pathname === item.href && "border-accent/40 bg-accent-subtle/40"
+                          )}
+                        >
+                          <div className="flex items-center gap-2">
+                            <span className="text-text text-sm font-semibold">{item.title}</span>
+                            {item.badge && (
+                              <span className="bg-accent-subtle text-accent-ink rounded-full px-2 py-0.5 text-[10px] font-semibold">
+                                {item.badge}
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-text-muted mt-1 text-xs leading-relaxed">
+                            {item.description}
+                          </p>
+                        </Link>
+                      </NavigationMenu.Link>
+                    </li>
+                  ))}
+                </ul>
+              </NavigationMenu.Content>
+            </NavigationMenu.Item>
+
+            {/* 2. Industries mega-menu */}
+            <NavigationMenu.Item>
+              <NavigationMenu.Trigger className="group text-text-secondary hover:bg-surface-muted hover:text-text data-[state=open]:bg-surface-muted data-[state=open]:text-text inline-flex h-9 cursor-pointer items-center gap-1 rounded-[var(--radius-md)] px-3 text-sm font-medium transition-colors">
+                Industries
+                <ChevronDown
+                  aria-hidden="true"
+                  className="h-3.5 w-3.5 transition-transform duration-150 group-data-[state=open]:rotate-180"
+                />
+              </NavigationMenu.Trigger>
+              <NavigationMenu.Content className="border-border bg-surface-elevated absolute top-full left-0 mt-2 w-[620px] rounded-[var(--radius-lg)] border p-4 shadow-[var(--shadow-lg)]">
+                <div className="mb-2 px-2">
+                  <span className="text-text-muted text-xs font-semibold tracking-wider uppercase">
+                    Also Built For Local & Regional Businesses
+                  </span>
+                </div>
+                <ul className="grid grid-cols-2 gap-1.5">
+                  {navigation.industriesMegaMenu.map((item) => (
+                    <li key={item.href}>
+                      <NavigationMenu.Link asChild>
+                        <Link
+                          href={item.href}
+                          className={cn(
+                            "hover:border-border hover:bg-surface-muted block rounded-[var(--radius-md)] border border-transparent p-2.5 transition-colors",
+                            pathname === item.href && "border-accent/40 bg-accent-subtle/40"
+                          )}
+                        >
+                          <div className="text-text text-sm font-semibold">{item.title}</div>
+                          <p className="text-text-muted mt-0.5 text-xs leading-snug">
+                            {item.description}
+                          </p>
+                        </Link>
+                      </NavigationMenu.Link>
+                    </li>
+                  ))}
+                </ul>
+              </NavigationMenu.Content>
+            </NavigationMenu.Item>
+
+            {/* 3-6: Work, Blog, About, Contact */}
+            {navigation.topLinks.map((link) => {
+              const isActive = pathname === link.href || pathname.startsWith(`${link.href}/`);
+              return (
+                <NavigationMenu.Item key={link.href}>
+                  <NavigationMenu.Link asChild>
+                    <Link
+                      href={link.href}
+                      className={cn(
+                        "inline-flex h-9 items-center rounded-[var(--radius-md)] px-3 text-sm font-medium transition-colors",
+                        isActive
+                          ? "bg-surface-muted text-text"
+                          : "text-text-secondary hover:bg-surface-muted hover:text-text"
+                      )}
+                    >
+                      {link.label}
+                    </Link>
+                  </NavigationMenu.Link>
+                </NavigationMenu.Item>
+              );
+            })}
+          </NavigationMenu.List>
+        </NavigationMenu.Root>
+
+        {/* Right Actions */}
+        <div className="flex items-center gap-2.5">
+          <ThemeToggle />
+          <Button asChild variant="outline-accent" size="sm" className="hidden px-5 sm:inline-flex">
+            <Link href="/contact#lead-form">Get a free demo</Link>
+          </Button>
+
+          {/* Mobile Drawer */}
+          <Dialog open={mobileOpen} onOpenChange={setMobileOpen}>
+            <DialogTrigger asChild>
+              <button
+                type="button"
+                aria-label="Open navigation menu"
+                className="border-border bg-surface text-text inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[var(--radius-md)] border lg:hidden"
+              >
+                <Menu aria-hidden="true" className="h-5 w-5" />
+              </button>
+            </DialogTrigger>
+            <DialogContent className="overflow-y-auto">
+              <DialogTitle className="sr-only">Site navigation</DialogTitle>
+              <div className="mb-6 pr-8">
+                <BrandLogo showSubtitle />
+              </div>
+
+              <nav aria-label="Mobile navigation" className="flex flex-col gap-5">
+                <div>
+                  <p className="text-text-muted mb-2 text-xs font-semibold tracking-wider uppercase">
+                    Solutions
+                  </p>
+                  <ul className="space-y-1">
+                    {navigation.solutionsMegaMenu.map((item) => (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          className="text-text hover:bg-surface-muted flex items-center justify-between rounded-[var(--radius-md)] px-3 py-2 text-sm font-medium"
+                        >
+                          <span>{item.title}</span>
+                          {item.badge && (
+                            <span className="bg-accent-subtle text-accent-ink rounded-full px-2 py-0.5 text-[10px] font-semibold">
+                              {item.badge}
+                            </span>
+                          )}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <p className="text-text-muted mb-2 text-xs font-semibold tracking-wider uppercase">
+                    Industries
+                  </p>
+                  <ul className="grid grid-cols-2 gap-1">
+                    {navigation.industriesMegaMenu.map((item) => (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          className="text-text-secondary hover:bg-surface-muted hover:text-text block rounded-[var(--radius-md)] px-3 py-2 text-sm"
+                        >
+                          {item.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="border-border border-t pt-4">
+                  <ul className="space-y-1">
+                    {navigation.topLinks.map((link) => (
+                      <li key={link.href}>
+                        <Link
+                          href={link.href}
+                          className="text-text hover:bg-surface-muted block rounded-[var(--radius-md)] px-3 py-2 text-sm font-medium"
+                        >
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="border-border mt-2 flex flex-col gap-2 border-t pt-4">
+                  <Button asChild size="md" className="w-full">
+                    <Link href="/contact#lead-form">Get a free demo</Link>
+                  </Button>
+                  <div className="grid grid-cols-2 gap-2">
+                    <Button asChild variant="outline" size="sm">
+                      <a href={`tel:${siteConfig.contact.primaryPhoneE164}`}>
+                        <Phone aria-hidden="true" className="h-3.5 w-3.5" />
+                        Call
+                      </a>
+                    </Button>
+                    <Button asChild variant="outline" size="sm">
+                      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                        <MessageCircle aria-hidden="true" className="h-3.5 w-3.5" />
+                        WhatsApp
+                      </a>
+                    </Button>
+                  </div>
+                </div>
+              </nav>
+            </DialogContent>
+          </Dialog>
+        </div>
+      </div>
+    </header>
+  );
+}
