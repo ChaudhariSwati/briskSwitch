@@ -29,7 +29,19 @@ cp .env.example .env.local
 pnpm dev
 ```
 
-Open `http://localhost:3000`.
+Open `http://localhost:3000`. To build and preview the 100% static export (`out/` directory) locally:
+
+```bash
+corepack pnpm build
+npx serve out
+```
+
+### Static Hosting & Lead Form
+
+This site is configured with `output: "export"` in `next.config.ts` and generates a pure static bundle in `out/` (deployable to GitHub Pages, Cloudflare Pages, Netlify, Vercel, or any static web server).
+
+- Set `NEXT_PUBLIC_FORM_ENDPOINT` (e.g. a Formspree, Web3Forms, or external API endpoint) if you want the enquiry form to POST over HTTPS in addition to its prefilled WhatsApp handoff.
+- Security headers are configured in `vercel.json` and `public/_headers`.
 
 ### Available Scripts
 

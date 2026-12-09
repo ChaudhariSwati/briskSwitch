@@ -2,9 +2,8 @@
 
 import * as React from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Loader2, MessageCircle, Send } from "lucide-react";
+import { Check, CheckCircle2, Copy, Loader2, MessageCircle, Send } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
-import { submitLeadAction } from "@/components/forms/actions";
 import { TurnstileWidget } from "@/components/forms/turnstile-widget";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -22,6 +21,7 @@ import {
   BUDGET_RANGE_OPTIONS,
   BUSINESS_TYPE_OPTIONS,
   leadFormSchema,
+  normalizeIndianPhone,
   type LeadFormInput,
 } from "@/lib/validators";
 
@@ -31,9 +31,11 @@ interface LeadFormProps {
 
 export function LeadForm({ defaultBusinessType }: LeadFormProps) {
   const [serverError, setServerError] = React.useState<string | null>(null);
+  const [copied, setCopied] = React.useState(false);
   const [successState, setSuccessState] = React.useState<{
     message: string;
     whatsappUrl: string;
+    summaryText: string;
   } | null>(null);
   const successRef = React.useRef<HTMLDivElement>(null);
 
@@ -41,7 +43,6 @@ export function LeadForm({ defaultBusinessType }: LeadFormProps) {
     register,
     control,
     handleSubmit,
-    setError,
     setFocus,
     setValue,
     reset,
@@ -81,28 +82,95 @@ export function LeadForm({ defaultBusinessType }: LeadFormProps) {
 
   const onSubmit = async (values: LeadFormInput) => {
     setServerError(null);
-    const res = await submitLeadAction(values);
 
-    if (!res.ok) {
-      setServerError(res.message);
-      if (res.fieldErrors) {
-        for (const [key, msg] of Object.entries(res.fieldErrors)) {
-          if (msg) {
-            setError(key as keyof LeadFormInput, { message: msg });
-          }
-        }
-      }
+    // Silent honeypot check
+    if (values.companyWebsite && values.companyWebsite.trim().length > 0) {
+      setSuccessState({
+        message: "Thank you. Our team will contact you shortly.",
+        whatsappUrl: buildWhatsAppUrl(
+          siteConfig.contact.whatsappNumber,
+          siteConfig.contact.defaultWhatsappMessage
+        ),
+        summaryText: "",
+      });
+      reset();
       return;
+    }
+
+    // Simple client-side cooldown check to prevent rapid accidental double-submits
+    try {
+      const lastSent = Number(sessionStorage.getItem("setu_last_enquiry_ts") || "0");
+      if (lastSent && Date.now() - lastSent < 15_000) {
+        setServerError(
+          "Please wait a few seconds before sending another enquiry, or message us directly on WhatsApp."
+        );
+        return;
+      }
+    } catch {
+      // Ignore storage restrictions
+    }
+
+    const leadId = `SETU-${Date.now().toString(36).toUpperCase()}`;
+    const cleanPhone = normalizeIndianPhone(values.phone);
+    const summaryText = [
+      `Ref: ${leadId}`,
+      `Name: ${values.name.trim()}`,
+      `Phone: +91 ${cleanPhone}`,
+      `Business: ${values.businessType}`,
+      `Budget: ${values.budgetRange}`,
+      `Requirement: ${values.details.trim()}`,
+    ].join("\n");
+
+    const endpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
+    let submittedToEndpoint = false;
+
+    if (endpoint) {
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            id: leadId,
+            name: values.name.trim(),
+            phone: `+91 ${cleanPhone}`,
+            businessType: values.businessType,
+            budgetRange: values.budgetRange,
+            details: values.details.trim(),
+            turnstileToken: values.turnstileToken || undefined,
+          }),
+        });
+        if (!res.ok) {
+          throw new Error("Form endpoint returned an error");
+        }
+        submittedToEndpoint = true;
+      } catch {
+        setServerError(
+          "Could not reach the form server right now. Please tap WhatsApp below or call +91 98348 56749."
+        );
+        return;
+      }
+    }
+
+    try {
+      sessionStorage.setItem("setu_last_enquiry_ts", String(Date.now()));
+    } catch {
+      // Ignore storage errors
     }
 
     const whatsappUrl = buildWhatsAppUrl(
       siteConfig.contact.whatsappNumber,
-      res.whatsappText ?? siteConfig.contact.defaultWhatsappMessage
+      `Hello Setu Solution, I would like to book a demo.\n${summaryText}`
     );
 
     setSuccessState({
-      message: res.message,
+      message: submittedToEndpoint
+        ? `Enquiry received (${leadId}). Rishabh or Aditya will reach out within 1 business day.`
+        : `Enquiry prepared (${leadId}). Tap "Continue on WhatsApp" below to send these details straight to Rishabh & Aditya.`,
       whatsappUrl,
+      summaryText,
     });
     reset();
   };
@@ -119,7 +187,7 @@ export function LeadForm({ defaultBusinessType }: LeadFormProps) {
         <div className="flex items-start gap-3">
           <CheckCircle2 aria-hidden="true" className="text-success mt-0.5 h-6 w-6 shrink-0" />
           <div className="space-y-3">
-            <h3 className="text-text text-lg font-semibold">Demo request received</h3>
+            <h3 className="text-text text-lg font-semibold">Demo enquiry ready</h3>
             <p className="text-text-secondary text-sm leading-relaxed">{successState.message}</p>
             <div className="flex flex-wrap gap-3 pt-1">
               <Button asChild size="md">
@@ -128,13 +196,36 @@ export function LeadForm({ defaultBusinessType }: LeadFormProps) {
                   Continue on WhatsApp
                 </a>
               </Button>
-              <Button
-                type="button"
-                variant="outline"
-                size="md"
-                onClick={() => setSuccessState(null)}
-              >
-                Send another enquiry
+              {successState.summaryText && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="md"
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(successState.summaryText);
+                      setCopied(true);
+                      setTimeout(() => setCopied(false), 2000);
+                    } catch {
+                      // Clipboard blocked
+                    }
+                  }}
+                >
+                  {copied ? (
+                    <>
+                      <Check aria-hidden="true" className="text-success h-4 w-4" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy aria-hidden="true" className="h-4 w-4" />
+                      Copy details
+                    </>
+                  )}
+                </Button>
+              )}
+              <Button type="button" variant="ghost" size="md" onClick={() => setSuccessState(null)}>
+                New enquiry
               </Button>
             </div>
           </div>
@@ -308,7 +399,7 @@ export function LeadForm({ defaultBusinessType }: LeadFormProps) {
           {isSubmitting ? (
             <>
               <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />
-              Sending enquiry...
+              Preparing enquiry...
             </>
           ) : (
             <>
@@ -318,8 +409,9 @@ export function LeadForm({ defaultBusinessType }: LeadFormProps) {
           )}
         </Button>
         <p className="text-text-muted text-xs">
-          No spam. Sent directly to{" "}
-          <span className="text-text-secondary font-medium">{siteConfig.contact.email}</span>.
+          Direct to{" "}
+          <span className="text-text-secondary font-medium">{siteConfig.contact.email}</span> &amp;
+          WhatsApp.
         </p>
       </div>
     </form>
