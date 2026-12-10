@@ -39,32 +39,26 @@ export function HeroSection() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left Copy & Pill CTAs */}
           <div className="space-y-6 lg:col-span-6">
-            <div className="text-text-secondary inline-flex items-center gap-2 text-sm font-medium">
-              <MapPin aria-hidden="true" className="text-accent-ink h-4 w-4" />
-              <span>We Develop in Wadi, Nagpur</span>
+            <div className="text-accent-strong inline-flex items-center gap-2 text-sm font-medium">
+              <MapPin aria-hidden="true" className="text-accent h-4 w-4" />
+              <span>Custom software studio · Nagpur</span>
             </div>
 
-            <h1 className="text-text text-4xl font-semibold tracking-tight sm:text-5xl lg:text-[3.35rem] lg:leading-[1.12]">
-              Custom <span className="text-accent font-bold">Software</span> for{" "}
-              <span className="text-accent font-bold">Solar EPCs &amp; Growing</span> Businesses
+            <h1 className="text-text text-4xl font-semibold sm:text-5xl lg:text-[3.35rem]">
+              Software your solar team will{" "}
+              <span className="text-accent-strong font-bold">actually use.</span>
             </h1>
 
             <p className="text-text-secondary max-w-lg text-base leading-relaxed">
-              Software your team will actually use—led by our flagship{" "}
-              <Link
-                href="/solutions/solar-crm"
-                className="text-text decoration-accent hover:text-accent-ink font-semibold underline decoration-2 underline-offset-4"
-              >
-                Solar EPC CRM
-              </Link>{" "}
-              plus tailored portals for schools, clinics, gyms, and local enterprises.
+              Setu builds a Solar EPC CRM, from survey to subsidy to AMC, plus tailored portals for
+              schools, clinics, gyms and local businesses.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <MagneticWrapper>
                 <Button asChild size="lg">
                   <Link href="#lead-form">
-                    Get Started
+                    Book a free demo
                     <ArrowRight aria-hidden="true" className="h-4 w-4" />
                   </Link>
                 </Button>

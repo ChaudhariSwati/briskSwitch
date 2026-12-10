@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { getAllBlogPosts } from "@/lib/mdx";
+import { formatDisplayDate, getAllBlogPosts } from "@/lib/mdx";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -31,13 +31,13 @@ export default function BlogIndexPage() {
       </section>
 
       <section className="py-16 sm:py-20">
-        <div className="container-page grid gap-6 md:grid-cols-2">
+        <div className="container-page grid auto-rows-fr gap-6 md:grid-cols-2">
           {posts.map((post) => (
             <article
               key={post.slug}
-              className="border-border bg-surface hover:border-border-strong flex flex-col justify-between rounded-[var(--radius-lg)] border p-6 transition-colors"
+              className="border-border bg-surface hover:border-border-strong flex h-full flex-col rounded-[var(--radius-lg)] border p-6 transition-colors"
             >
-              <div className="space-y-3">
+              <div className="flex-1 space-y-3">
                 <div className="text-text-muted flex flex-wrap items-center gap-3 text-xs">
                   <Badge variant="default">{post.frontmatter.category}</Badge>
                   <span className="inline-flex items-center gap-1">
@@ -46,14 +46,14 @@ export default function BlogIndexPage() {
                   </span>
                   <span className="inline-flex items-center gap-1">
                     <Calendar aria-hidden="true" className="h-3.5 w-3.5" />
-                    {post.frontmatter.publishedAt}
+                    {formatDisplayDate(post.frontmatter.publishedAt)}
                   </span>
                 </div>
 
-                <h2 className="text-text text-2xl leading-snug font-bold">
+                <h2 className="text-text text-2xl font-bold">
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="hover:text-accent-ink transition-colors"
+                    className="hover:text-accent-strong transition-colors"
                   >
                     {post.frontmatter.title}
                   </Link>
@@ -64,15 +64,15 @@ export default function BlogIndexPage() {
                 </p>
               </div>
 
-              <div className="border-border mt-6 flex items-center justify-between border-t pt-4">
+              <div className="border-border mt-auto flex items-center justify-between border-t pt-4">
                 <span className="text-text-muted text-xs font-medium">
                   By {post.frontmatter.author}
                 </span>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="text-accent-ink inline-flex items-center gap-1.5 text-sm font-semibold hover:underline"
+                  className="text-accent-strong inline-flex items-center gap-1.5 text-sm font-semibold hover:underline"
                 >
-                  Read article <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                  Read guide <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
                 </Link>
               </div>
             </article>

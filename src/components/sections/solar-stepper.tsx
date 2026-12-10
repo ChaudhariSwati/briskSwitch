@@ -24,12 +24,9 @@ export function SolarStepperSection() {
               <Sun aria-hidden="true" className="h-3 w-3" />
               Flagship Product • Solar EPC CRM
             </Badge>
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              Every solar project tracked across{" "}
-              <span className="text-accent-ink">
-                <AnimatedCounter claimId="solarLifecycleStages" /> stages
-              </span>
-              , from enquiry to AMC.
+            <h2 className="text-3xl font-bold sm:text-4xl">
+              Every solar project tracked across <AnimatedCounter claimId="solarLifecycleStages" />{" "}
+              stages, from enquiry to AMC.
             </h2>
             <p className="text-text-secondary text-base">
               Built specifically for rooftop solar EPC workflows—including shadow checks, BOM
@@ -49,7 +46,7 @@ export function SolarStepperSection() {
           <div
             role="tablist"
             aria-label="Solar EPC CRM lifecycle stages"
-            className="flex gap-2 overflow-x-auto pb-2"
+            className="flex w-full snap-x snap-mandatory flex-nowrap gap-2 overflow-x-auto pb-2 md:grid md:grid-cols-8 md:overflow-visible md:pb-0"
           >
             {solarLifecycleStages.map((stage, idx) => {
               const isSelected = idx === activeIndex;
@@ -61,7 +58,7 @@ export function SolarStepperSection() {
                   aria-selected={isSelected}
                   onClick={() => setActiveIndex(idx)}
                   className={cn(
-                    "relative flex min-w-[132px] shrink-0 cursor-pointer flex-col items-start rounded-[var(--radius-md)] border px-3.5 py-3 text-left transition-colors",
+                    "relative flex min-w-[120px] shrink-0 cursor-pointer snap-start flex-col items-start rounded-[var(--radius-md)] border px-3 py-3 text-left whitespace-nowrap transition-colors md:min-w-0",
                     isSelected
                       ? "border-accent bg-surface text-text shadow-xs"
                       : "border-border bg-surface/60 text-text-muted hover:border-border-strong hover:text-text"

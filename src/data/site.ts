@@ -32,14 +32,22 @@ export const siteConfig = {
   },
   founders: [
     {
+      slug: "rishabh-tripathi",
       name: "Rishabh Tripathi",
+      initials: "RT",
       role: "Co-Founder",
       focus: "Architecture, product engineering & client systems",
+      // TODO(asset): Add /public/team/rishabh-tripathi.jpg and LinkedIn URL if public
+      linkedin: "",
     },
     {
+      slug: "aditya-mishra",
       name: "Aditya Mishra",
+      initials: "AM",
       role: "Co-Founder",
       focus: "Operations, solar EPC workflows & on-site onboarding",
+      // TODO(asset): Add /public/team/aditya-mishra.jpg and LinkedIn URL if public
+      linkedin: "",
     },
   ],
   contact: {

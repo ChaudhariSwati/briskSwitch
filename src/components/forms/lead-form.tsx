@@ -52,8 +52,8 @@ export function LeadForm({ defaultBusinessType }: LeadFormProps) {
     defaultValues: {
       name: "",
       phone: "",
-      businessType: defaultBusinessType ?? "Solar EPC",
-      budgetRange: "₹25k–50k",
+      businessType: defaultBusinessType,
+      budgetRange: undefined,
       details: "",
       companyWebsite: "",
       turnstileToken: "",
@@ -117,7 +117,7 @@ export function LeadForm({ defaultBusinessType }: LeadFormProps) {
       `Name: ${values.name.trim()}`,
       `Phone: +91 ${cleanPhone}`,
       `Business: ${values.businessType}`,
-      `Budget: ${values.budgetRange}`,
+      `Budget: ${values.budgetRange ?? "Not specified"}`,
       `Requirement: ${values.details.trim()}`,
     ].join("\n");
 
@@ -137,7 +137,7 @@ export function LeadForm({ defaultBusinessType }: LeadFormProps) {
             name: values.name.trim(),
             phone: `+91 ${cleanPhone}`,
             businessType: values.businessType,
-            budgetRange: values.budgetRange,
+            budgetRange: values.budgetRange ?? "Not specified",
             details: values.details.trim(),
             turnstileToken: values.turnstileToken || undefined,
           }),
@@ -315,13 +315,13 @@ export function LeadForm({ defaultBusinessType }: LeadFormProps) {
             control={control}
             name="businessType"
             render={({ field }) => (
-              <Select value={field.value} onValueChange={field.onChange}>
+              <Select value={field.value ?? ""} onValueChange={field.onChange}>
                 <SelectTrigger
                   id="lead-business-type"
                   aria-invalid={Boolean(errors.businessType)}
                   aria-describedby={errors.businessType ? "lead-business-error" : undefined}
                 >
-                  <SelectValue placeholder="Select your industry" />
+                  <SelectValue placeholder="Select…" />
                 </SelectTrigger>
                 <SelectContent>
                   {BUSINESS_TYPE_OPTIONS.map((option) => (
@@ -342,19 +342,19 @@ export function LeadForm({ defaultBusinessType }: LeadFormProps) {
 
         <div className="space-y-1.5">
           <label htmlFor="lead-budget" className="text-text block text-sm font-medium">
-            Estimated Budget <span className="text-accent-ink">*</span>
+            Estimated Budget <span className="text-text-muted font-normal">(optional)</span>
           </label>
           <Controller
             control={control}
             name="budgetRange"
             render={({ field }) => (
-              <Select value={field.value} onValueChange={field.onChange}>
+              <Select value={field.value ?? ""} onValueChange={field.onChange}>
                 <SelectTrigger
                   id="lead-budget"
                   aria-invalid={Boolean(errors.budgetRange)}
                   aria-describedby={errors.budgetRange ? "lead-budget-error" : undefined}
                 >
-                  <SelectValue placeholder="Select budget range" />
+                  <SelectValue placeholder="Select…" />
                 </SelectTrigger>
                 <SelectContent>
                   {BUDGET_RANGE_OPTIONS.map((option) => (

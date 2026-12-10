@@ -26,7 +26,7 @@ export function SiteHeader() {
   );
 
   return (
-    <header className="border-border/70 bg-bg/92 sticky top-0 z-40 w-full border-b backdrop-blur-md">
+    <header className="border-border/70 bg-bg/95 sticky top-0 z-40 w-full border-b backdrop-blur-md">
       <div className="container-page flex h-[74px] items-center justify-between gap-4">
         <Link
           href="/"
@@ -40,8 +40,8 @@ export function SiteHeader() {
         <NavigationMenu.Root className="relative hidden items-center lg:flex">
           <NavigationMenu.List className="flex items-center gap-1">
             {/* 1. Solutions mega-menu */}
-            <NavigationMenu.Item>
-              <NavigationMenu.Trigger className="group text-text-secondary hover:bg-surface-muted hover:text-text data-[state=open]:bg-surface-muted data-[state=open]:text-text inline-flex h-9 cursor-pointer items-center gap-1 rounded-[var(--radius-md)] px-3 text-sm font-medium transition-colors">
+            <NavigationMenu.Item className="relative">
+              <NavigationMenu.Trigger className="group text-text-secondary hover:bg-surface-muted hover:text-text data-[state=open]:bg-surface-muted data-[state=open]:text-text focus-visible:outline-accent inline-flex h-9 cursor-pointer items-center gap-1 rounded-[var(--radius-md)] px-3 text-sm font-medium transition-colors focus-visible:outline-2">
                 Solutions
                 <ChevronDown
                   aria-hidden="true"
@@ -91,8 +91,8 @@ export function SiteHeader() {
             </NavigationMenu.Item>
 
             {/* 2. Industries mega-menu */}
-            <NavigationMenu.Item>
-              <NavigationMenu.Trigger className="group text-text-secondary hover:bg-surface-muted hover:text-text data-[state=open]:bg-surface-muted data-[state=open]:text-text inline-flex h-9 cursor-pointer items-center gap-1 rounded-[var(--radius-md)] px-3 text-sm font-medium transition-colors">
+            <NavigationMenu.Item className="relative">
+              <NavigationMenu.Trigger className="group text-text-secondary hover:bg-surface-muted hover:text-text data-[state=open]:bg-surface-muted data-[state=open]:text-text focus-visible:outline-accent inline-flex h-9 cursor-pointer items-center gap-1 rounded-[var(--radius-md)] px-3 text-sm font-medium transition-colors focus-visible:outline-2">
                 Industries
                 <ChevronDown
                   aria-hidden="true"
@@ -156,7 +156,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2.5">
           <ThemeToggle />
           <Button asChild variant="outline-accent" size="sm" className="hidden px-5 sm:inline-flex">
-            <Link href="/contact#lead-form">Get a free demo</Link>
+            <Link href="/contact#lead-form">Book a free demo</Link>
           </Button>
 
           {/* Mobile Drawer */}
@@ -235,7 +235,7 @@ export function SiteHeader() {
 
                 <div className="border-border mt-2 flex flex-col gap-2 border-t pt-4">
                   <Button asChild size="md" className="w-full">
-                    <Link href="/contact#lead-form">Get a free demo</Link>
+                    <Link href="/contact#lead-form">Book a free demo</Link>
                   </Button>
                   <div className="grid grid-cols-2 gap-2">
                     <Button asChild variant="outline" size="sm">

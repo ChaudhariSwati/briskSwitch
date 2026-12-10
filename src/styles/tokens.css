@@ -11,13 +11,15 @@
   --text-secondary: #424b5e;
   --text-muted: #646e82;
 
-  /* Brand orange #ff7a00 + deep burnt-terracotta accent for WCAG AA contrast */
+  /* Brand orange #ff7a00 (fills/borders/icons only) + accessible text shades */
   --accent: #ff7a00;
   --accent-hover: #e56d00;
-  --accent-ink: #b84e00;
+  --accent-strong: #c2410c;
+  --accent-ink: var(--accent-strong);
+  --on-accent: #111827;
   --accent-solid: #a93226;
   --accent-solid-hover: #8f281e;
-  --accent-foreground: #111216;
+  --accent-foreground: var(--on-accent);
   --accent-subtle: rgba(255, 122, 0, 0.1);
   --accent-peach: rgba(255, 160, 102, 0.18);
   --accent-ring: rgba(255, 122, 0, 0.45);
@@ -54,10 +56,12 @@
 
   --accent: #ff7a00;
   --accent-hover: #ff8c24;
-  --accent-ink: #ff9838;
+  --accent-strong: #fb923c;
+  --accent-ink: var(--accent-strong);
+  --on-accent: #111827;
   --accent-solid: #ff7a00;
   --accent-solid-hover: #ff8c24;
-  --accent-foreground: #0c0e14;
+  --accent-foreground: var(--on-accent);
   --accent-subtle: rgba(255, 122, 0, 0.14);
   --accent-peach: rgba(255, 122, 0, 0.12);
   --accent-ring: rgba(255, 122, 0, 0.5);

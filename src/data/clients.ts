@@ -1,9 +1,14 @@
+export type ClientCategory =
+  "Solar Energy" | "Healthcare" | "Real Estate" | "Business" | "Fitness & Gym";
+
 export interface ClientLogo {
   id: string;
   name: string;
+  category: ClientCategory;
+  badgeLabel: "SOLAR" | "HEALTHCARE" | "REAL ESTATE" | "BUSINESS" | "FITNESS";
   sector: string;
   logoPath: string;
-  /** Placeholder SVGs are provided until official client vector/PNG files are placed in /public/clients */
+  darkLogoSurface?: boolean;
   isPlaceholderLogo: boolean;
 }
 
@@ -11,64 +16,83 @@ export const clients: ClientLogo[] = [
   {
     id: "jagdamba-solar",
     name: "Jagdamba Solar",
-    sector: "Solar EPC",
-    logoPath: "/clients/jagdamba-solar.svg",
-    isPlaceholderLogo: true,
+    category: "Solar Energy",
+    badgeLabel: "SOLAR",
+    sector: "Solar EPC & CRM",
+    logoPath: "/clients/jagdamba-solar.png",
+    isPlaceholderLogo: false,
   },
   {
     id: "tarang-solar",
     name: "Tarang Solar System's",
-    sector: "Solar EPC",
-    logoPath: "/clients/tarang-solar.svg",
-    isPlaceholderLogo: true,
+    category: "Solar Energy",
+    badgeLabel: "SOLAR",
+    sector: "Solar Systems",
+    logoPath: "/clients/tarang-solar.png",
+    isPlaceholderLogo: false,
   },
   {
     id: "green-energy-solutions",
     name: "Green Energy Solutions",
-    sector: "Solar EPC",
-    logoPath: "/clients/green-energy-solutions.svg",
-    isPlaceholderLogo: true,
+    category: "Solar Energy",
+    badgeLabel: "SOLAR",
+    sector: "Rooftop Solar",
+    logoPath: "/clients/green-energy-solutions.png",
+    isPlaceholderLogo: false,
   },
   {
     id: "shams-eco-energy",
     name: "Shams Eco Energy",
-    sector: "Solar EPC",
-    logoPath: "/clients/shams-eco-energy.svg",
-    isPlaceholderLogo: true,
+    category: "Solar Energy",
+    badgeLabel: "SOLAR",
+    sector: "Clean Energy",
+    logoPath: "/clients/shams-eco-energy.jpg",
+    isPlaceholderLogo: false,
   },
   {
     id: "arrow-sales-corporation",
     name: "Arrow Sales Corporation",
-    sector: "Distribution & Sales",
-    logoPath: "/clients/arrow-sales-corporation.svg",
-    isPlaceholderLogo: true,
+    category: "Solar Energy",
+    badgeLabel: "SOLAR",
+    sector: "Solar Distribution",
+    logoPath: "/clients/arrow-sales-corporation.png",
+    isPlaceholderLogo: false,
   },
   {
     id: "anant-clinic",
     name: "Anant Clinic",
-    sector: "Healthcare",
-    logoPath: "/clients/anant-clinic.svg",
-    isPlaceholderLogo: true,
+    category: "Healthcare",
+    badgeLabel: "HEALTHCARE",
+    sector: "Hospital & OPD",
+    logoPath: "/clients/anant-clinic.png",
+    isPlaceholderLogo: false,
   },
   {
     id: "om-sai-realties",
     name: "Om Sai Realties",
-    sector: "Real Estate",
-    logoPath: "/clients/om-sai-realties.svg",
-    isPlaceholderLogo: true,
+    category: "Real Estate",
+    badgeLabel: "REAL ESTATE",
+    sector: "Properties",
+    logoPath: "/clients/om-sai-realties.png",
+    isPlaceholderLogo: false,
   },
   {
     id: "brisk-switchgear",
     name: "Brisk Switchgear",
-    sector: "Electrical Manufacturing",
-    logoPath: "/clients/brisk-switchgear.svg",
-    isPlaceholderLogo: true,
+    category: "Business",
+    badgeLabel: "BUSINESS",
+    sector: "Staff & Quotation Ops",
+    logoPath: "/clients/brisk-switchgear.png",
+    isPlaceholderLogo: false,
   },
   {
     id: "x-olympia-fitness",
     name: "X Olympia Fitness",
-    sector: "Fitness & Gym",
-    logoPath: "/clients/x-olympia-fitness.svg",
-    isPlaceholderLogo: true,
+    category: "Fitness & Gym",
+    badgeLabel: "FITNESS",
+    sector: "Gym & Fitness Club",
+    logoPath: "/clients/x-olympia-fitness.jpg",
+    darkLogoSurface: true,
+    isPlaceholderLogo: false,
   },
 ];

@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/data/site";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
-import { getAllWorkStudies, getWorkStudyBySlug } from "@/lib/mdx";
+import { getAllWorkStudies, getRealWorkImagePath, getWorkStudyBySlug } from "@/lib/mdx";
 import { buildMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -40,6 +40,9 @@ export default async function WorkStudyPage({ params }: { params: Promise<{ slug
   }
 
   const pageUrl = `${siteConfig.url}/work/${study.slug}`;
+  // TODO(asset): Add real PNG screenshot at /public/work/{slug}.png
+  const realPng = getRealWorkImagePath(study.slug);
+  const imageSrc = realPng ?? study.frontmatter.screenImage;
 
   return (
     <>
@@ -79,10 +82,18 @@ export default async function WorkStudyPage({ params }: { params: Promise<{ slug
             </div>
           </header>
 
-          {study.frontmatter.screenImage && (
-            <figure className="border-border bg-surface overflow-hidden rounded-[var(--radius-xl)] border">
+          {imageSrc && (
+            <figure className="border-border bg-surface relative overflow-hidden rounded-[var(--radius-xl)] border">
+              {!realPng && (
+                <Badge
+                  variant="default"
+                  className="bg-surface/90 absolute top-3 right-3 z-10 text-[10px]"
+                >
+                  Illustrative
+                </Badge>
+              )}
               <Image
-                src={study.frontmatter.screenImage}
+                src={imageSrc}
                 alt={study.frontmatter.screenCaption ?? study.frontmatter.title}
                 width={960}
                 height={540}

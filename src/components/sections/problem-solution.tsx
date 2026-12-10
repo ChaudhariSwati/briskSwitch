@@ -18,15 +18,15 @@ export function ProblemSolutionSection() {
     <section className="border-border border-b py-16 sm:py-20">
       <div className="container-page">
         <Reveal className="mx-auto max-w-2xl space-y-3 text-center">
-          <p className="text-accent-ink font-mono text-xs font-semibold tracking-wider uppercase">
+          <p className="text-accent-strong font-mono text-xs font-semibold tracking-wider uppercase">
             Why Businesses Switch
           </p>
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            Building <span className="text-accent font-bold">Practical</span> Operational Software
+          <h2 className="text-3xl font-semibold sm:text-4xl">
+            Replace the Excel-and-WhatsApp juggling
           </h2>
           <p className="text-text-secondary text-base">
-            Move out of scattered Excel sheets and WhatsApp screenshots into one reliable system
-            your staff actually opens every morning.
+            Move out of scattered spreadsheets and chat screenshots into one reliable system your
+            staff actually opens every morning.
           </p>
         </Reveal>
 
@@ -34,11 +34,13 @@ export function ProblemSolutionSection() {
           <Reveal delay={0.05}>
             <div className="border-border bg-surface h-full rounded-[var(--radius-lg)] border p-6 sm:p-8">
               <div className="flex items-center gap-3">
-                <div className="bg-danger-subtle text-danger flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)]">
+                <div className="bg-surface-muted text-text-muted flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)]">
                   <FileSpreadsheet aria-hidden="true" className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="text-text text-lg font-semibold">The Spreadsheet & Chat Trap</h3>
+                  <h3 className="text-text text-lg font-semibold">
+                    The Spreadsheet &amp; Chat Trap
+                  </h3>
                   <p className="text-text-muted text-xs">Common daily friction</p>
                 </div>
               </div>
@@ -47,7 +49,7 @@ export function ProblemSolutionSection() {
                   <li key={point} className="text-text-secondary flex items-start gap-3 text-sm">
                     <AlertTriangle
                       aria-hidden="true"
-                      className="text-warning mt-0.5 h-4 w-4 shrink-0"
+                      className="text-text-muted mt-0.5 h-4 w-4 shrink-0"
                     />
                     <span>{point}</span>
                   </li>
@@ -57,9 +59,9 @@ export function ProblemSolutionSection() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="border-accent/35 bg-surface h-full rounded-[var(--radius-lg)] border p-6 shadow-[var(--shadow-sm)] sm:p-8">
+            <div className="border-accent/45 bg-surface h-full rounded-[var(--radius-lg)] border p-6 shadow-[var(--shadow-sm)] sm:p-8">
               <div className="flex items-center gap-3">
-                <div className="bg-accent-subtle text-accent-ink flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)]">
+                <div className="bg-accent-subtle text-accent-strong flex h-10 w-10 items-center justify-center rounded-[var(--radius-md)]">
                   <Layers aria-hidden="true" className="h-5 w-5" />
                 </div>
                 <div>

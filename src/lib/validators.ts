@@ -43,9 +43,7 @@ export const leadFormSchema = z.object({
   businessType: z.enum(BUSINESS_TYPE_OPTIONS, {
     message: "Please select your business type.",
   }),
-  budgetRange: z.enum(BUDGET_RANGE_OPTIONS, {
-    message: "Please select an estimated budget range.",
-  }),
+  budgetRange: z.enum(BUDGET_RANGE_OPTIONS).optional(),
   details: z
     .string()
     .trim()

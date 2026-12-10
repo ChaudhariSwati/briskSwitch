@@ -56,11 +56,15 @@ export function FeaturedWorkSection() {
                   </div>
                 </div>
 
-                <div className="border-border mt-6 border-t pt-4">
-                  <p className="text-text-muted text-xs">{project.outcomeNote}</p>
+                <div className="border-border mt-auto border-t pt-4">
+                  {project.outcomeNote ? (
+                    <p className="text-text-muted text-xs">
+                      <strong className="text-text">Outcome:</strong> {project.outcomeNote}
+                    </p>
+                  ) : null}
                   <Link
                     href={`/work/${project.slug}`}
-                    className="text-accent-ink mt-3 inline-flex items-center gap-1.5 text-sm font-semibold hover:underline"
+                    className="text-accent-strong mt-3 inline-flex items-center gap-1.5 text-sm font-semibold hover:underline"
                   >
                     Read case study <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
                   </Link>

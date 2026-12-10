@@ -1,7 +1,30 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
-import readingTime from "reading-time";
+
+export function computeReadingTime(content: string): string {
+  const words = content.trim().split(/\s+/).filter(Boolean).length;
+  const minutes = Math.max(1, Math.ceil(words / 200));
+  return `${minutes} min read`;
+}
+
+export function formatDisplayDate(dateStr: string): string {
+  const date = new Date(dateStr);
+  if (Number.isNaN(date.getTime())) return dateStr;
+  return new Intl.DateTimeFormat("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(date);
+}
+
+export function getRealWorkImagePath(slug: string): string | null {
+  const rel = `/work/${slug}.png`;
+  if (fs.existsSync(path.join(process.cwd(), "public", "work", `${slug}.png`))) {
+    return rel;
+  }
+  return null;
+}
 
 export interface TocHeading {
   id: string;
@@ -104,7 +127,7 @@ export function getAllBlogPosts(): BlogPost[] {
         slug,
         frontmatter,
         content,
-        readingTimeText: readingTime(content).text,
+        readingTimeText: computeReadingTime(content),
         toc: extractToc(content),
       };
     })
@@ -151,7 +174,7 @@ export function getAllWorkStudies(): WorkCaseStudy[] {
       slug,
       frontmatter: data as WorkFrontmatter,
       content,
-      readingTimeText: readingTime(content).text,
+      readingTimeText: computeReadingTime(content),
     };
   });
 

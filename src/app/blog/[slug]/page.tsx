@@ -9,7 +9,12 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/data/site";
 import { articleJsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
-import { getAllBlogPosts, getBlogPostBySlug, getRelatedBlogPosts } from "@/lib/mdx";
+import {
+  formatDisplayDate,
+  getAllBlogPosts,
+  getBlogPostBySlug,
+  getRelatedBlogPosts,
+} from "@/lib/mdx";
 import { buildMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -87,7 +92,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Calendar aria-hidden="true" className="h-3.5 w-3.5" />
-                {post.frontmatter.publishedAt}
+                {formatDisplayDate(post.frontmatter.publishedAt)}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Clock aria-hidden="true" className="h-3.5 w-3.5" />

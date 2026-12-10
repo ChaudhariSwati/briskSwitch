@@ -43,7 +43,17 @@ function getStageColor(stage: SamplePipelineLead["stage"]) {
   }
 }
 
+const PREVIEW_TABS = [
+  { id: "pipeline", label: "Pipeline" },
+  { id: "survey", label: "Survey" },
+  { id: "compliance", label: "DCR-WCR" },
+  { id: "amc", label: "AMC" },
+] as const;
+
+type PreviewTabId = (typeof PREVIEW_TABS)[number]["id"];
+
 export function SolarCrmPreview() {
+  const [activeTab, setActiveTab] = React.useState<PreviewTabId>("pipeline");
   const [stageFilter, setStageFilter] = React.useState<"All" | SamplePipelineLead["stage"]>("All");
 
   const visibleLeads = React.useMemo(() => {
@@ -75,23 +85,27 @@ export function SolarCrmPreview() {
 
       {/* Interactive Tabs */}
       <div className="p-4 sm:p-5">
-        <Tabs defaultValue="pipeline" className="w-full">
-          <TabsList className="w-full justify-start">
-            <TabsTrigger value="pipeline">
+        <Tabs
+          value={activeTab}
+          onValueChange={(val) => setActiveTab(val as PreviewTabId)}
+          className="w-full"
+        >
+          <TabsList className="w-full flex-nowrap justify-start overflow-x-auto whitespace-nowrap">
+            <TabsTrigger value="pipeline" className="shrink-0">
               <Sun aria-hidden="true" className="h-3.5 w-3.5" />
               Pipeline
             </TabsTrigger>
-            <TabsTrigger value="survey">
+            <TabsTrigger value="survey" className="shrink-0">
               <Compass aria-hidden="true" className="h-3.5 w-3.5" />
-              Survey & Shadow
+              Survey
             </TabsTrigger>
-            <TabsTrigger value="compliance">
+            <TabsTrigger value="compliance" className="shrink-0">
               <FileCheck2 aria-hidden="true" className="h-3.5 w-3.5" />
-              DCR / WCR & Subsidy
+              DCR-WCR
             </TabsTrigger>
-            <TabsTrigger value="amc">
+            <TabsTrigger value="amc" className="shrink-0">
               <Wrench aria-hidden="true" className="h-3.5 w-3.5" />
-              AMC Schedule
+              AMC
             </TabsTrigger>
           </TabsList>
 
@@ -261,6 +275,29 @@ export function SolarCrmPreview() {
             ))}
           </TabsContent>
         </Tabs>
+      </div>
+
+      {/* Card Footer with indicator dots */}
+      <div className="border-border bg-surface-muted/40 flex items-center justify-between border-t px-4 py-2.5">
+        <span className="text-text-muted text-[11px]">Sample Solar EPC Workspace</span>
+        <div className="flex items-center gap-1.5" role="group" aria-label="Preview view switcher">
+          {PREVIEW_TABS.map((tab) => {
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                aria-label={`Show ${tab.label} tab`}
+                aria-pressed={isActive}
+                onClick={() => setActiveTab(tab.id)}
+                className={cn(
+                  "h-2 cursor-pointer rounded-full transition-all",
+                  isActive ? "bg-accent w-5" : "bg-border-strong hover:bg-text-muted w-2"
+                )}
+              />
+            );
+          })}
+        </div>
       </div>
     </div>
   );
