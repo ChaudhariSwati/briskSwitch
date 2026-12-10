@@ -1,7 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin, MessageCircle, ShieldCheck } from "lucide-react";
 import { MagneticWrapper } from "@/components/motion/magnetic-button";
-import { SolarCrmPreview } from "@/components/sections/solar-crm-preview";
+import { SolarModulesShowcase } from "@/components/sections/solar-modules-showcase";
 import { TrustStrip } from "@/components/sections/trust-strip";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/data/site";
@@ -14,121 +15,81 @@ export function HeroSection() {
   );
 
   return (
-    <section className="hero-mesh border-border relative overflow-hidden border-b">
-      {/* Subtle geometric "+" pattern in bottom-left matching editorial design */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 120 120"
-        className="text-border-strong/60 pointer-events-none absolute -bottom-2 left-4 hidden h-28 w-28 lg:block"
-      >
-        {[0, 1, 2, 3].map((row) =>
-          [0, 1, 2, 3].map((col) => {
-            const cx = 14 + col * 24 + row * 4;
-            const cy = 20 + row * 24 - col * 4;
-            return (
-              <g key={`${row}-${col}`} stroke="currentColor" strokeWidth="1.4">
-                <line x1={cx - 4} y1={cy} x2={cx + 4} y2={cy} />
-                <line x1={cx} y1={cy - 4} x2={cx} y2={cy + 4} />
-              </g>
-            );
-          })
-        )}
-      </svg>
+    <section className="border-border relative border-b">
+      {/* Compact Hero Banner extending behind the transparent navbar */}
+      <div className="relative -mt-[74px] overflow-hidden bg-[#fff8ee] pt-[74px] dark:bg-[#0c0e14]">
+        <div className="pointer-events-none absolute inset-y-2 right-0 w-full lg:w-[64%] xl:w-[60%]">
+          <Image
+            src="/image.png"
+            alt=""
+            fill
+            priority
+            aria-hidden="true"
+            className="object-contain object-right"
+          />
+        </div>
+        {/* Readability scrim: preserves smaller team graphic on right while keeping left copy crisp */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#fff8ee] via-[#fff8ee]/85 to-transparent md:via-[#fff8ee]/40 lg:to-transparent dark:from-[#0c0e14]/96 dark:via-[#0c0e14]/84 dark:to-[#0c0e14]/45"
+        />
 
-      <div className="container-page relative py-14 sm:py-20 lg:py-24">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Left Copy & Pill CTAs */}
-          <div className="space-y-6 lg:col-span-6">
-            <div className="text-accent-strong inline-flex items-center gap-2 text-sm font-medium">
-              <MapPin aria-hidden="true" className="text-accent h-4 w-4" />
-              <span>Custom software studio · Nagpur</span>
-            </div>
+        <div className="container-page relative z-10 py-8 sm:py-12 lg:py-14">
+          <div className="grid items-center gap-8 lg:grid-cols-12">
+            {/* Left Copy & Pill CTAs */}
+            <div className="space-y-6 lg:col-span-6">
+              <div className="text-accent-strong inline-flex items-center gap-2 text-sm font-medium">
+                <MapPin aria-hidden="true" className="text-accent h-4 w-4" />
+                <span>Custom software studio · Nagpur</span>
+              </div>
 
-            <h1 className="text-text text-4xl font-semibold sm:text-5xl lg:text-[3.35rem]">
-              Software your solar team will{" "}
-              <span className="text-accent-strong font-bold">actually use.</span>
-            </h1>
+              <h1 className="text-text text-4xl font-semibold sm:text-5xl lg:text-[3.35rem]">
+                Software your solar team will{" "}
+                <span className="text-accent-strong font-bold">actually use.</span>
+              </h1>
 
-            <p className="text-text-secondary max-w-lg text-base leading-relaxed">
-              Setu builds a Solar EPC CRM, from survey to subsidy to AMC, plus tailored portals for
-              schools, clinics, gyms and local businesses.
-            </p>
+              <p className="text-text-secondary max-w-lg text-base leading-relaxed">
+                Setu builds a Solar EPC CRM, from survey to subsidy to AMC, plus tailored portals
+                for schools, clinics, gyms and local businesses.
+              </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <MagneticWrapper>
-                <Button asChild size="lg">
-                  <Link href="#lead-form">
-                    Book a free demo
-                    <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                  </Link>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <MagneticWrapper>
+                  <Button asChild size="lg">
+                    <Link href="#lead-form">
+                      Book a free demo
+                      <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                    </Link>
+                  </Button>
+                </MagneticWrapper>
+
+                <Button asChild variant="outline" size="lg">
+                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle aria-hidden="true" className="text-success h-4 w-4" />
+                    WhatsApp us
+                  </a>
                 </Button>
-              </MagneticWrapper>
+              </div>
 
-              <Button asChild variant="outline" size="lg">
-                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                  <MessageCircle aria-hidden="true" className="text-success h-4 w-4" />
-                  WhatsApp us
-                </a>
-              </Button>
+              <div className="text-text-muted flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs">
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck aria-hidden="true" className="text-accent-ink h-4 w-4" />
+                  Zero per-seat SaaS fees
+                </span>
+                <span>Founder-led support by Rishabh &amp; Aditya</span>
+              </div>
             </div>
 
-            <div className="text-text-muted flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs">
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck aria-hidden="true" className="text-accent-ink h-4 w-4" />
-                Zero per-seat SaaS fees
-              </span>
-              <span>Founder-led support by Rishabh &amp; Aditya</span>
-            </div>
-          </div>
-
-          {/* Right Interactive Product Preview framed with concentric rings & dot matrix */}
-          <div className="relative lg:col-span-6">
-            {/* Concentric thin architectural rings */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 420 420"
-              className="text-border/80 pointer-events-none absolute -top-12 left-1/2 -z-0 h-[420px] w-[420px] -translate-x-1/2"
-            >
-              {[75, 110, 145, 180, 208].map((r) => (
-                <circle
-                  key={r}
-                  cx="210"
-                  cy="210"
-                  r={r}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1"
-                />
-              ))}
-            </svg>
-
-            {/* 3x4 warm dot matrix accent bottom-right */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 60 80"
-              className="pointer-events-none absolute right-2 -bottom-5 z-10 hidden h-20 w-14 sm:block"
-            >
-              {[0, 1, 2, 3].map((row) =>
-                [0, 1, 2].map((col) => (
-                  <circle
-                    key={`${row}-${col}`}
-                    cx={10 + col * 18}
-                    cy={10 + row * 18}
-                    r="3.2"
-                    fill={col === 2 ? "#ff7a00" : "#d8d1c9"}
-                  />
-                ))
-              )}
-            </svg>
-
-            <div className="relative z-10">
-              <SolarCrmPreview />
-            </div>
+            {/* Right column kept open so the compact /image.png team visual remains clear */}
+            <div className="hidden min-h-[240px] lg:col-span-6 lg:block" aria-hidden="true" />
           </div>
         </div>
       </div>
 
-      {/* Trust Strip */}
+      {/* Dynamic Interactive 21-Module Solar EPC CRM Grid */}
+      <SolarModulesShowcase />
+
+      {/* Trusted by Businesses Grid */}
       <TrustStrip />
     </section>
   );

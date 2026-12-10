@@ -43,6 +43,21 @@ This site is configured with `output: "export"` in `next.config.ts` and generate
 - Set `NEXT_PUBLIC_FORM_ENDPOINT` (e.g. a Formspree, Web3Forms, or external API endpoint) if you want the enquiry form to POST over HTTPS in addition to its prefilled WhatsApp handoff.
 - Security headers are configured in `vercel.json` and `public/_headers`.
 
+### Firebase Auth & Admin Dashboard (`/admin`, `/admin/login`)
+
+Because this project uses `output: "export"`, Firebase Authentication (Email/Password) and Firestore lead storage run securely on the client using the Web SDK (`src/lib/firebase.ts`) and Firestore Security Rules (`firestore.rules`):
+
+1. In **Firebase Console → Project Settings → Your Apps → Web**, copy your Web App config into `.env` and Vercel Environment Variables:
+   - `NEXT_PUBLIC_FIREBASE_API_KEY`
+   - `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`
+   - `NEXT_PUBLIC_FIREBASE_PROJECT_ID`
+   - `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET`
+   - `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID`
+   - `NEXT_PUBLIC_FIREBASE_APP_ID`
+   - `NEXT_PUBLIC_ADMIN_EMAILS` (comma-separated allowed admin emails, e.g. `official@setusolution.in`)
+2. In **Firebase Console → Authentication → Sign-in method**, enable **Email/Password** and create your admin user(s).
+3. In **Firebase Console → Firestore Database → Rules**, publish the contents of `firestore.rules` (allows public lead creation with validation, and restricts read/update/delete strictly to verified admin emails).
+
 ### Available Scripts
 
 | Script | Command | Purpose |

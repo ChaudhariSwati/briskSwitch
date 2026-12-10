@@ -182,6 +182,7 @@ export const navigation = {
       { label: "Contact", href: "/contact" },
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms of Service", href: "/terms" },
+      { label: "Admin Login", href: "/admin/login" },
     ],
   },
 } as const;

@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          "official@setusolution.in"
+        ];
+    }
+
+    match /leads/{leadId} {
+      // Allow website visitors to submit enquiries with basic shape checks
+      allow create: if request.resource.data.keys().hasAll([
+          "leadRef",
+          "name",
+          "phone",
+          "businessType",
+          "details",
+          "status"
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.phone is string
+        && request.resource.data.details is string
+        && request.resource.data.details.size() <= 1500
+        && request.resource.data.status == "New";
+
+      // Only verified Setu Solution admin accounts can read, update, or delete leads
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}

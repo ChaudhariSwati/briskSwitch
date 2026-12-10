@@ -122,7 +122,25 @@ export function LeadForm({ defaultBusinessType }: LeadFormProps) {
     ].join("\n");
 
     const endpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
-    let submittedToEndpoint = false;
+    let submittedToBackend = false;
+
+    try {
+      const fb = await import("@/lib/firebase");
+      if (fb.isFirebaseConfigured()) {
+        await fb.createFirestoreLead({
+          leadRef: leadId,
+          name: values.name.trim(),
+          phone: `+91 ${cleanPhone}`,
+          businessType: values.businessType,
+          budgetRange: values.budgetRange ?? "Not specified",
+          details: values.details.trim(),
+          source: "website-form",
+        });
+        submittedToBackend = true;
+      }
+    } catch {
+      // Fall back to external endpoint or WhatsApp handoff if Firestore write is blocked
+    }
 
     if (endpoint) {
       try {
@@ -145,12 +163,14 @@ export function LeadForm({ defaultBusinessType }: LeadFormProps) {
         if (!res.ok) {
           throw new Error("Form endpoint returned an error");
         }
-        submittedToEndpoint = true;
+        submittedToBackend = true;
       } catch {
-        setServerError(
-          "Could not reach the form server right now. Please tap WhatsApp below or call +91 98348 56749."
-        );
-        return;
+        if (!submittedToBackend) {
+          setServerError(
+            "Could not reach the form server right now. Please tap WhatsApp below or call +91 98348 56749."
+          );
+          return;
+        }
       }
     }
 
@@ -166,7 +186,7 @@ export function LeadForm({ defaultBusinessType }: LeadFormProps) {
     );
 
     setSuccessState({
-      message: submittedToEndpoint
+      message: submittedToBackend
         ? `Enquiry received (${leadId}). Rishabh or Aditya will reach out within 1 business day.`
         : `Enquiry prepared (${leadId}). Tap "Continue on WhatsApp" below to send these details straight to Rishabh & Aditya.`,
       whatsappUrl,

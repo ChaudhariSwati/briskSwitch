@@ -15,10 +15,21 @@ import { buildWhatsAppUrl, cn } from "@/lib/utils";
 export function SiteHeader() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = React.useState(false);
+  const [scrolled, setScrolled] = React.useState(false);
+  const isHome = pathname === "/";
 
   React.useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
+
+  React.useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const isTransparent = isHome && !scrolled;
 
   const whatsappUrl = buildWhatsAppUrl(
     siteConfig.contact.whatsappNumber,
@@ -26,7 +37,14 @@ export function SiteHeader() {
   );
 
   return (
-    <header className="border-border/70 bg-bg/95 sticky top-0 z-40 w-full border-b backdrop-blur-md">
+    <header
+      className={cn(
+        "sticky top-0 z-40 w-full transition-colors duration-200",
+        isTransparent
+          ? "border-b border-transparent bg-transparent"
+          : "border-border/70 bg-bg/95 border-b shadow-xs backdrop-blur-md"
+      )}
+    >
       <div className="container-page flex h-[74px] items-center justify-between gap-4">
         <Link
           href="/"
