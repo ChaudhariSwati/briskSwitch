@@ -5,10 +5,14 @@ import { MagneticWrapper } from "@/components/motion/magnetic-button";
 import { SolarModulesShowcase } from "@/components/sections/solar-modules-showcase";
 import { TrustStrip } from "@/components/sections/trust-strip";
 import { Button } from "@/components/ui/button";
+import { getVerifiedClaim } from "@/data/claims";
+import { clients } from "@/data/clients";
 import { siteConfig } from "@/data/site";
 import { buildWhatsAppUrl } from "@/lib/utils";
 
 export function HeroSection() {
+  const verifiedClientClaim = getVerifiedClaim("nagpurClientsListed");
+  const heroLogoStack = clients.slice(0, 5);
   const whatsappUrl = buildWhatsAppUrl(
     siteConfig.contact.whatsappNumber,
     siteConfig.contact.defaultWhatsappMessage
@@ -28,10 +32,10 @@ export function HeroSection() {
             className="object-contain object-right"
           />
         </div>
-        {/* Readability scrim: preserves smaller team graphic on right while keeping left copy crisp */}
+        {/* Readability scrim: blends image left edge seamlessly into #fff8ee cream canvas */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#fff8ee] via-[#fff8ee]/85 to-transparent md:via-[#fff8ee]/40 lg:to-transparent dark:from-[#0c0e14]/96 dark:via-[#0c0e14]/84 dark:to-[#0c0e14]/45"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#fff8ee] via-[#fff8ee] via-[44%] to-transparent dark:from-[#0c0e14] dark:via-[#0c0e14]/90 dark:via-[46%] dark:to-[#0c0e14]/45"
         />
 
         <div className="container-page relative z-10 py-8 sm:py-12 lg:py-14">
@@ -41,6 +45,35 @@ export function HeroSection() {
               <div className="text-accent-strong inline-flex items-center gap-2 text-sm font-medium">
                 <MapPin aria-hidden="true" className="text-accent h-4 w-4" />
                 <span>Custom software studio · Nagpur</span>
+              </div>
+
+              {/* Overlapping client logo cluster matching reference strip */}
+              <div className="flex flex-wrap items-center gap-3.5">
+                <div className="flex -space-x-2.5">
+                  {heroLogoStack.map((client) => (
+                    <div
+                      key={client.id}
+                      title={client.name}
+                      className="border-border relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-2 bg-white p-1 shadow-xs ring-2 ring-[#fff8ee] dark:ring-[#0c0e14]"
+                    >
+                      <Image
+                        src={client.logoPath}
+                        alt={client.name}
+                        width={36}
+                        height={36}
+                        className="h-full w-full object-contain"
+                      />
+                    </div>
+                  ))}
+                </div>
+                <div className="text-xs leading-snug">
+                  <p className="text-text font-semibold">
+                    {verifiedClientClaim
+                      ? `Trusted by ${verifiedClientClaim.value} Nagpur teams`
+                      : "Trusted by Indian Solar EPC teams"}
+                  </p>
+                  <p className="text-text-muted">Solar EPCs, clinics, real estate &amp; SMBs</p>
+                </div>
               </div>
 
               <h1 className="text-text text-4xl font-semibold sm:text-5xl lg:text-[3.35rem]">
