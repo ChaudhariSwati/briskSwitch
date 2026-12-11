@@ -1,8 +1,6 @@
 @import "tailwindcss";
 @import "./tokens.css";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -58,6 +56,7 @@
     background-color: var(--bg);
     color: var(--text);
     font-family: var(--font-sans);
+    font-size: 1rem;
     line-height: 1.65;
     overflow-x: clip;
   }
@@ -88,12 +87,12 @@
   width: 100%;
   max-width: 1200px;
   margin-inline: auto;
-  padding-inline: 1.25rem;
+  padding-inline: 1rem;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
   .container-page {
-    padding-inline: 2rem;
+    padding-inline: 1.5rem;
   }
 }
 
@@ -102,12 +101,6 @@
   background-image:
     radial-gradient(640px 420px at 82% 24%, var(--accent-peach), transparent 70%),
     radial-gradient(460px 300px at 10% 88%, rgba(255, 122, 0, 0.05), transparent 70%);
-}
-
-.dark .hero-mesh {
-  background-image:
-    radial-gradient(640px 420px at 82% 24%, rgba(255, 122, 0, 0.14), transparent 70%),
-    radial-gradient(460px 300px at 10% 88%, rgba(255, 122, 0, 0.06), transparent 70%);
 }
 
 /* Marquee animation that respects reduced motion and pauses on hover */

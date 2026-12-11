@@ -14,9 +14,9 @@ export function FinalCtaSection() {
   );
 
   return (
-    <section id="lead-form" className="scroll-mt-20 py-16 sm:py-20">
+    <section id="lead-form" className="scroll-mt-24 py-12 md:py-24">
       <div className="container-page">
-        <div className="border-border-strong bg-surface grid gap-10 rounded-[var(--radius-xl)] border p-6 shadow-[var(--shadow-md)] sm:p-10 lg:grid-cols-12">
+        <div className="bg-surface grid gap-8 rounded-2xl border border-[#e5e7eb] p-6 shadow-[var(--shadow-md)] sm:p-10 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-5">
             <Badge variant="accent">Book a Free Demo</Badge>
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">

@@ -13,7 +13,7 @@ export function TrustStrip() {
   const sliderItems = React.useMemo(() => [...clients, ...clients], []);
 
   return (
-    <div className="border-border/80 dark:bg-surface/65 border-t bg-[#fffaf3] py-10 sm:py-12">
+    <div className="border-border/80 border-t bg-[#fffaf3] py-10 sm:py-12">
       <div className="container-page relative mb-8 flex flex-col items-center text-center">
         <p className="text-accent-strong font-mono text-xs font-semibold tracking-[0.16em] uppercase">
           Our Clients
@@ -48,11 +48,11 @@ export function TrustStrip() {
         {/* Soft edge fades */}
         <div
           aria-hidden="true"
-          className="dark:from-surface pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#fffaf3] to-transparent sm:w-24"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#fffaf3] to-transparent sm:w-24"
         />
         <div
           aria-hidden="true"
-          className="dark:from-surface pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#fffaf3] to-transparent sm:w-24"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#fffaf3] to-transparent sm:w-24"
         />
 
         <div
@@ -69,9 +69,7 @@ export function TrustStrip() {
               title={`${client.name} (${client.sector})`}
               className={cn(
                 "flex h-14 shrink-0 items-center justify-center rounded-[var(--radius-md)] px-3 transition-transform duration-150 hover:scale-105 focus-visible:outline-2",
-                client.darkLogoSurface
-                  ? "bg-[#0a0a0a] py-2"
-                  : "dark:bg-white/95 dark:px-3 dark:py-1.5"
+                client.darkLogoSurface && "bg-[#0a0a0a] py-2"
               )}
             >
               <Image

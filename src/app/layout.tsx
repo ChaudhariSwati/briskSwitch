@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "@/styles/globals.css";
 import { siteConfig } from "@/data/site";
-import { ThemeProvider } from "@/components/providers/theme-provider";
 import { MotionProvider } from "@/components/providers/motion-provider";
 import { AnalyticsProvider } from "@/components/providers/analytics-provider";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -53,10 +52,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0c10" },
-  ],
+  themeColor: "#fafafa",
 };
 
 export default function RootLayout({
@@ -67,7 +63,6 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
       className={`${bricolage.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="bg-bg text-text min-h-screen antialiased">
@@ -80,17 +75,15 @@ export default function RootLayout({
 
         <JsonLd data={[organizationJsonLd(), localBusinessJsonLd(), websiteJsonLd()]} />
 
-        <ThemeProvider>
-          <MotionProvider>
-            <SiteHeader />
-            <main id="main-content" className="min-h-[calc(100vh-4rem)]">
-              {children}
-            </main>
-            <SiteFooter />
-            <MobileActionBar />
-            <FloatingWhatsApp />
-          </MotionProvider>
-        </ThemeProvider>
+        <MotionProvider>
+          <SiteHeader />
+          <main id="main-content" className="min-h-[calc(100vh-4rem)]">
+            {children}
+          </main>
+          <SiteFooter />
+          <MobileActionBar />
+          <FloatingWhatsApp />
+        </MotionProvider>
         <AnalyticsProvider />
       </body>
     </html>

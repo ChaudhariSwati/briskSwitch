@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import * as NavigationMenu from "@radix-ui/react-navigation-menu";
 import { ArrowRight, ChevronDown, Menu, MessageCircle, Phone } from "lucide-react";
 import { BrandLogo } from "@/components/layout/brand-logo";
-import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { navigation, siteConfig } from "@/data/site";
@@ -172,7 +171,6 @@ export function SiteHeader() {
 
         {/* Right Actions */}
         <div className="flex items-center gap-2.5">
-          <ThemeToggle />
           <Button asChild variant="outline-accent" size="sm" className="hidden px-5 sm:inline-flex">
             <Link href="/contact#lead-form">Book a free demo</Link>
           </Button>

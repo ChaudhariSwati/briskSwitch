@@ -31,23 +31,25 @@ export default function ContactPage() {
         ])}
       />
 
-      <section className="hero-mesh border-border border-b py-14 sm:py-20">
-        <div className="container-page max-w-3xl space-y-4">
-          <Badge variant="accent">Nagpur • In-Person or Video Call</Badge>
-          <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Let&apos;s map your workflow.
-          </h1>
-          <p className="text-text-secondary text-base sm:text-lg">
-            Book a Solar EPC CRM demo or share what your team needs built. We respond within one
-            business day.
-          </p>
+      <section className="hero-mesh border-b border-[#e5e7eb] py-12 md:py-24">
+        <div className="container-page">
+          <div className="max-w-[760px] space-y-4">
+            <Badge variant="accent">Nagpur • In-Person or Video Call</Badge>
+            <h1 className="max-w-[760px] text-4xl font-extrabold tracking-tight sm:text-5xl">
+              Let&apos;s map your workflow.
+            </h1>
+            <p className="text-text-secondary max-w-[760px] text-base sm:text-lg">
+              Book a Solar EPC CRM demo or share what your team needs built. We respond within one
+              business day.
+            </p>
+          </div>
         </div>
       </section>
 
-      <section id="lead-form" className="scroll-mt-20 py-16 sm:py-20">
-        <div className="container-page grid gap-10 lg:grid-cols-12">
+      <section id="lead-form" className="mt-16 scroll-mt-24 pb-12 md:pb-24">
+        <div className="container-page grid gap-8 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-5">
-            <div className="border-border bg-surface space-y-5 rounded-[var(--radius-xl)] border p-6">
+            <div className="bg-surface space-y-6 rounded-2xl border border-[#e5e7eb] p-6 transition-colors hover:border-[#ff7a00]">
               <h2 className="text-text text-xl font-bold">Direct Contact</h2>
               <ul className="text-text-secondary space-y-4 text-sm">
                 <li className="flex items-start gap-3">
@@ -100,7 +102,7 @@ export default function ContactPage() {
             </div>
 
             {/* Map Embed */}
-            <div className="border-border bg-surface overflow-hidden rounded-[var(--radius-xl)] border">
+            <div className="bg-surface overflow-hidden rounded-2xl border border-[#e5e7eb]">
               <iframe
                 title="Setu Solution location — Wadi, Nagpur, Maharashtra"
                 src="https://maps.google.com/maps?q=Wadi,Nagpur,Maharashtra%20440023&t=&z=13&ie=UTF8&iwloc=&output=embed"
@@ -111,7 +113,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="border-border-strong bg-surface rounded-[var(--radius-xl)] border p-6 shadow-[var(--shadow-md)] sm:p-8 lg:col-span-7">
+          <div className="bg-surface mx-auto w-full max-w-[680px] rounded-2xl border border-[#e5e7eb] p-8 shadow-[var(--shadow-md)] sm:p-10 lg:col-span-7">
             <h2 className="text-text mb-2 text-2xl font-bold">Request a demo or quote</h2>
             <p className="text-text-secondary mb-6 text-sm">
               Tell us a little about your business and preferred budget range.

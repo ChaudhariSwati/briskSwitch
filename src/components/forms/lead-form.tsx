@@ -29,7 +29,7 @@ interface LeadFormProps {
   defaultBusinessType?: (typeof BUSINESS_TYPE_OPTIONS)[number];
 }
 
-export function LeadForm({ defaultBusinessType }: LeadFormProps) {
+export function LeadForm(_props: LeadFormProps) {
   const [serverError, setServerError] = React.useState<string | null>(null);
   const [copied, setCopied] = React.useState(false);
   const [successState, setSuccessState] = React.useState<{
@@ -52,7 +52,7 @@ export function LeadForm({ defaultBusinessType }: LeadFormProps) {
     defaultValues: {
       name: "",
       phone: "",
-      businessType: defaultBusinessType,
+      businessType: undefined,
       budgetRange: undefined,
       details: "",
       companyWebsite: "",
@@ -71,11 +71,20 @@ export function LeadForm({ defaultBusinessType }: LeadFormProps) {
     [setValue]
   );
 
+  const directWhatsappUrl = buildWhatsAppUrl(
+    siteConfig.contact.whatsappNumber,
+    siteConfig.contact.defaultWhatsappMessage
+  );
+
   const onInvalid = () => {
     const firstKey = (["name", "phone", "businessType", "budgetRange", "details"] as const).find(
       (k) => Boolean(errors[k])
     );
-    if (firstKey && firstKey !== "businessType" && firstKey !== "budgetRange") {
+    if (firstKey === "businessType") {
+      document.getElementById("lead-business-type")?.focus();
+    } else if (firstKey === "budgetRange") {
+      document.getElementById("lead-budget")?.focus();
+    } else if (firstKey) {
       setFocus(firstKey);
     }
   };
@@ -298,7 +307,7 @@ export function LeadForm({ defaultBusinessType }: LeadFormProps) {
             {...register("name")}
           />
           {errors.name && (
-            <p id="lead-name-error" role="alert" className="text-danger text-xs">
+            <p id="lead-name-error" role="alert" aria-live="polite" className="text-danger text-sm">
               {errors.name.message}
             </p>
           )}
@@ -308,18 +317,35 @@ export function LeadForm({ defaultBusinessType }: LeadFormProps) {
           <label htmlFor="lead-phone" className="text-text block text-sm font-medium">
             Mobile / WhatsApp (India) <span className="text-accent-ink">*</span>
           </label>
-          <Input
-            id="lead-phone"
-            type="tel"
-            inputMode="tel"
-            placeholder="+91 98XXX XXXXX"
-            autoComplete="tel"
-            aria-invalid={Boolean(errors.phone)}
-            aria-describedby={errors.phone ? "lead-phone-error" : undefined}
-            {...register("phone")}
-          />
+          <div
+            className={`bg-surface flex h-12 w-full items-center overflow-hidden rounded-[var(--radius-md)] border transition-colors focus-within:border-[#ff7a00] focus-within:ring-2 focus-within:ring-[#ff7a00]/25 ${
+              errors.phone
+                ? "border-danger focus-within:border-danger focus-within:ring-danger/25"
+                : "border-border-strong"
+            }`}
+          >
+            <span className="border-border-strong bg-surface-muted text-text-secondary flex h-full shrink-0 items-center border-r px-3.5 text-base font-medium select-none">
+              +91
+            </span>
+            <input
+              id="lead-phone"
+              type="tel"
+              inputMode="tel"
+              placeholder="98XXX XXXXX"
+              autoComplete="tel-national"
+              aria-invalid={Boolean(errors.phone)}
+              aria-describedby={errors.phone ? "lead-phone-error" : undefined}
+              className="text-text placeholder:text-text-muted h-full w-full min-w-0 bg-transparent px-3.5 text-base focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+              {...register("phone")}
+            />
+          </div>
           {errors.phone && (
-            <p id="lead-phone-error" role="alert" className="text-danger text-xs">
+            <p
+              id="lead-phone-error"
+              role="alert"
+              aria-live="polite"
+              className="text-danger text-sm"
+            >
               {errors.phone.message}
             </p>
           )}
@@ -354,7 +380,12 @@ export function LeadForm({ defaultBusinessType }: LeadFormProps) {
             )}
           />
           {errors.businessType && (
-            <p id="lead-business-error" role="alert" className="text-danger text-xs">
+            <p
+              id="lead-business-error"
+              role="alert"
+              aria-live="polite"
+              className="text-danger text-sm"
+            >
               {errors.businessType.message}
             </p>
           )}
@@ -387,7 +418,12 @@ export function LeadForm({ defaultBusinessType }: LeadFormProps) {
             )}
           />
           {errors.budgetRange && (
-            <p id="lead-budget-error" role="alert" className="text-danger text-xs">
+            <p
+              id="lead-budget-error"
+              role="alert"
+              aria-live="polite"
+              className="text-danger text-sm"
+            >
               {errors.budgetRange.message}
             </p>
           )}
@@ -406,7 +442,12 @@ export function LeadForm({ defaultBusinessType }: LeadFormProps) {
           {...register("details")}
         />
         {errors.details && (
-          <p id="lead-details-error" role="alert" className="text-danger text-xs">
+          <p
+            id="lead-details-error"
+            role="alert"
+            aria-live="polite"
+            className="text-danger text-sm"
+          >
             {errors.details.message}
           </p>
         )}
@@ -414,8 +455,8 @@ export function LeadForm({ defaultBusinessType }: LeadFormProps) {
 
       <TurnstileWidget onVerify={handleTurnstileVerify} />
 
-      <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
-        <Button type="submit" size="lg" disabled={isSubmitting} className="w-full sm:w-auto">
+      <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
+        <Button type="submit" size="lg" disabled={isSubmitting} className="h-12 w-full sm:w-auto">
           {isSubmitting ? (
             <>
               <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />
@@ -428,10 +469,24 @@ export function LeadForm({ defaultBusinessType }: LeadFormProps) {
             </>
           )}
         </Button>
-        <p className="text-text-muted text-xs">
+        <p className="text-text-muted text-sm">
           Direct to{" "}
-          <span className="text-text-secondary font-medium">{siteConfig.contact.email}</span> &amp;
-          WhatsApp.
+          <a
+            href={`mailto:${siteConfig.contact.email}`}
+            className="text-text-secondary hover:text-accent-strong font-medium underline underline-offset-4"
+          >
+            {siteConfig.contact.email}
+          </a>{" "}
+          &amp;{" "}
+          <a
+            href={directWhatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-text-secondary hover:text-accent-strong font-medium underline underline-offset-4"
+          >
+            WhatsApp
+          </a>
+          .
         </p>
       </div>
     </form>

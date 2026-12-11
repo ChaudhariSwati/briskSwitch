@@ -29,7 +29,7 @@ export function SolarStepperSection() {
   };
 
   return (
-    <section className="border-border dark:bg-surface/50 border-b bg-[#fff9f2] py-16 sm:py-20">
+    <section className="border-border border-b bg-[#fff9f2] py-16 sm:py-20">
       <div className="container-page space-y-12">
         {/* Centered Section Header */}
         <div className="mx-auto max-w-2xl space-y-3 text-center">
@@ -83,7 +83,7 @@ export function SolarStepperSection() {
                     "focus-visible:outline-accent relative flex h-12 cursor-pointer items-center justify-center rounded-t-xl px-6 text-center transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 sm:h-[52px]",
                     isSelected
                       ? "bg-gradient-to-b from-[#ff9433] to-[#ff7a00] text-[#111827] shadow-[0_8px_20px_-6px_rgba(255,122,0,0.45)]"
-                      : "bg-surface text-text hover:bg-surface-muted dark:bg-surface-elevated shadow-[0_2px_8px_rgba(22,29,45,0.06)]"
+                      : "bg-surface text-text hover:bg-surface-muted shadow-[0_2px_8px_rgba(22,29,45,0.06)]"
                   )}
                 >
                   {/* Subtle top ellipse rim highlight for 3D funnel depth */}
@@ -91,7 +91,7 @@ export function SolarStepperSection() {
                     aria-hidden="true"
                     className={cn(
                       "pointer-events-none absolute inset-x-0 top-0 h-2 rounded-t-xl",
-                      isSelected ? "bg-white/20" : "bg-black/[0.03] dark:bg-white/[0.04]"
+                      isSelected ? "bg-white/20" : "bg-black/[0.03]"
                     )}
                   />
                   <span className="relative z-10 flex items-center gap-2 text-xs font-bold tracking-tight whitespace-nowrap sm:text-sm">

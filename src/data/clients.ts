@@ -91,8 +91,7 @@ export const clients: ClientLogo[] = [
     category: "Fitness & Gym",
     badgeLabel: "FITNESS",
     sector: "Gym & Fitness Club",
-    logoPath: "/clients/x-olympia-fitness.jpg",
-    darkLogoSurface: true,
+    logoPath: "/clients/x-olympia-fitness.png",
     isPlaceholderLogo: false,
   },
 ];

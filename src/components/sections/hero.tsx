@@ -21,7 +21,7 @@ export function HeroSection() {
   return (
     <section className="border-border relative border-b">
       {/* Compact Hero Banner extending behind the transparent navbar */}
-      <div className="relative -mt-[74px] overflow-hidden bg-[#fff8ee] pt-[74px] dark:bg-[#0c0e14]">
+      <div className="relative -mt-[74px] overflow-hidden bg-[#fff8ee] pt-[74px]">
         <div className="pointer-events-none absolute inset-y-2 right-0 w-full lg:w-[64%] xl:w-[60%]">
           <Image
             src="/image.png"
@@ -35,13 +35,13 @@ export function HeroSection() {
         {/* Readability scrim: blends image left edge seamlessly into #fff8ee cream canvas */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#fff8ee] via-[#fff8ee] via-[44%] to-transparent dark:from-[#0c0e14] dark:via-[#0c0e14]/90 dark:via-[46%] dark:to-[#0c0e14]/45"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#fff8ee] via-[#fff8ee] via-[44%] to-transparent"
         />
 
-        <div className="container-page relative z-10 py-8 sm:py-12 lg:py-14">
-          <div className="grid items-center gap-8 lg:grid-cols-12">
+        <div className="container-page relative z-10 py-12 md:py-24">
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
             {/* Left Copy & Pill CTAs */}
-            <div className="space-y-6 lg:col-span-6">
+            <div className="max-w-[760px] space-y-6 lg:col-span-6">
               <div className="text-accent-strong inline-flex items-center gap-2 text-sm font-medium">
                 <MapPin aria-hidden="true" className="text-accent h-4 w-4" />
                 <span>Custom software studio · Nagpur</span>
@@ -54,7 +54,7 @@ export function HeroSection() {
                     <div
                       key={client.id}
                       title={client.name}
-                      className="border-border relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-2 bg-white p-1 shadow-xs ring-2 ring-[#fff8ee] dark:ring-[#0c0e14]"
+                      className="border-border relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-2 bg-white p-1 shadow-xs ring-2 ring-[#fff8ee]"
                     >
                       <Image
                         src={client.logoPath}
@@ -81,14 +81,14 @@ export function HeroSection() {
                 <span className="text-accent-strong font-bold">actually use.</span>
               </h1>
 
-              <p className="text-text-secondary max-w-lg text-base leading-relaxed">
+              <p className="text-text-secondary max-w-[760px] text-base leading-relaxed">
                 Setu builds a Solar EPC CRM, from survey to subsidy to AMC, plus tailored portals
                 for schools, clinics, gyms and local businesses.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <MagneticWrapper>
-                  <Button asChild size="lg">
+              <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center">
+                <MagneticWrapper className="w-full sm:w-auto">
+                  <Button asChild size="lg" className="h-12 w-full sm:w-[200px]">
                     <Link href="#lead-form">
                       Book a free demo
                       <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -96,7 +96,7 @@ export function HeroSection() {
                   </Button>
                 </MagneticWrapper>
 
-                <Button asChild variant="outline" size="lg">
+                <Button asChild variant="outline" size="lg" className="h-12 w-full sm:w-[200px]">
                   <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                     <MessageCircle aria-hidden="true" className="text-success h-4 w-4" />
                     WhatsApp us
@@ -104,12 +104,11 @@ export function HeroSection() {
                 </Button>
               </div>
 
-              <div className="text-text-muted flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs">
+              <div className="text-text-muted flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-sm">
                 <span className="inline-flex items-center gap-1.5">
                   <ShieldCheck aria-hidden="true" className="text-accent-ink h-4 w-4" />
                   Zero per-seat SaaS fees
                 </span>
-                <span>Founder-led support by Rishabh &amp; Aditya</span>
               </div>
             </div>
 

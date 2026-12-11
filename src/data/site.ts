@@ -76,7 +76,7 @@ export const siteConfig = {
   },
   brand: {
     accentHex: "#ff7a00",
-    logoMarkPath: "/brand/logo-mark.svg",
+    logoMarkPath: "/image copy 3.png",
   },
 } as const;
 
@@ -182,7 +182,6 @@ export const navigation = {
       { label: "Contact", href: "/contact" },
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms of Service", href: "/terms" },
-      { label: "Admin Login", href: "/admin/login" },
     ],
   },
 } as const;
