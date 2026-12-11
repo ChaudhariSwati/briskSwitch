@@ -4,12 +4,9 @@ import fs from "fs";
 import path from "path";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, CheckCircle2, MapPin, MousePointerClick, Scale } from "lucide-react";
+import { MapPin, MousePointerClick, Scale } from "lucide-react";
 import { JsonLd } from "@/components/layout/json-ld";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { clients } from "@/data/clients";
 import { siteConfig } from "@/data/site";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { buildMetadata } from "@/lib/seo";
@@ -133,7 +130,7 @@ export default function AboutPage() {
       </section>
 
       {/* Values & Process */}
-      <section className="border-border bg-surface/50 border-b py-16 sm:py-20">
+      <section className="bg-surface/50 py-16 sm:py-20">
         <div className="container-page space-y-10">
           <div className="max-w-2xl space-y-2">
             <p className="text-accent-ink font-mono text-xs font-semibold tracking-wider uppercase">
@@ -157,42 +154,6 @@ export default function AboutPage() {
               );
             })}
           </div>
-        </div>
-      </section>
-
-      {/* Client Roster */}
-      <section className="py-16 sm:py-20">
-        <div className="container-page space-y-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="space-y-2">
-              <p className="text-accent-ink font-mono text-xs font-semibold tracking-wider uppercase">
-                Clients We Serve
-              </p>
-              <h2 className="text-2xl font-bold sm:text-3xl">
-                Trusted across solar, healthcare, real estate, and manufacturing.
-              </h2>
-            </div>
-            <Button asChild>
-              <Link href="/contact#lead-form">
-                Work with us <ArrowRight aria-hidden="true" className="h-4 w-4" />
-              </Link>
-            </Button>
-          </div>
-
-          <ul className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
-            {clients.map((client) => (
-              <li
-                key={client.id}
-                className="border-border bg-surface flex items-center justify-between rounded-[var(--radius-md)] border px-4 py-3.5"
-              >
-                <div>
-                  <p className="text-text text-sm font-semibold">{client.name}</p>
-                  <p className="text-text-muted text-xs">{client.sector}</p>
-                </div>
-                <CheckCircle2 aria-hidden="true" className="text-success h-4 w-4" />
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
     </>

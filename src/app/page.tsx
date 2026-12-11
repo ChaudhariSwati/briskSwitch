@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { CustomVsSaasSection } from "@/components/sections/custom-vs-saas";
-import { FaqSection } from "@/components/sections/faq-section";
 import { FeaturedWorkSection } from "@/components/sections/featured-work";
 import { FinalCtaSection } from "@/components/sections/final-cta";
 import { FoundersBlockSection } from "@/components/sections/founders-block";
@@ -12,8 +11,8 @@ import { ProcessTimelineSection } from "@/components/sections/process-timeline";
 import { TestimonialsSection } from "@/components/sections/testimonials";
 import { buildMetadata } from "@/lib/seo";
 
-const SolarStepperSection = dynamic(() =>
-  import("@/components/sections/solar-stepper").then((mod) => mod.SolarStepperSection)
+const SdlcWorkflowSection = dynamic(() =>
+  import("@/components/sections/sdlc-workflow").then((mod) => mod.SdlcWorkflowSection)
 );
 
 export const metadata: Metadata = buildMetadata({
@@ -37,8 +36,8 @@ export default function HomePage() {
       <HeroSection />
       {/* 2. Problem -> Solution Strip */}
       <ProblemSolutionSection />
-      {/* 3. Flagship: Solar CRM Lifecycle Horizontal Stepper */}
-      <SolarStepperSection />
+      {/* 3. Setu Solution 6-Stage SDLC Workflow */}
+      <SdlcWorkflowSection />
       {/* 4. Industries Bento Grid */}
       <IndustriesBentoSection />
       {/* 5. Why Custom vs SaaS Comparison */}
@@ -51,9 +50,7 @@ export default function HomePage() {
       <FoundersBlockSection />
       {/* 9. Testimonials */}
       <TestimonialsSection />
-      {/* 10. FAQ Accordion + FAQPage JSON-LD */}
-      <FaqSection />
-      {/* 11. Final CTA + Lead Form */}
+      {/* 10. Final CTA + Lead Form */}
       <FinalCtaSection />
     </>
   );

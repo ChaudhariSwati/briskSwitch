@@ -57,7 +57,7 @@ export function TrustStrip() {
 
         <div
           className={cn(
-            "animate-marquee flex w-max items-center gap-10 px-6 sm:gap-14",
+            "animate-marquee flex w-max items-center gap-8 px-4 sm:gap-14 sm:px-6",
             paused && "[animation-play-state:paused]"
           )}
         >
@@ -68,16 +68,16 @@ export function TrustStrip() {
               aria-label={`${client.name} — ${client.sector}`}
               title={`${client.name} (${client.sector})`}
               className={cn(
-                "flex h-14 shrink-0 items-center justify-center rounded-[var(--radius-md)] px-3 transition-transform duration-150 hover:scale-105 focus-visible:outline-2",
+                "flex h-16 shrink-0 items-center justify-center rounded-[var(--radius-md)] px-2 transition-transform duration-150 hover:scale-105 focus-visible:outline-2 sm:h-24 sm:px-3",
                 client.darkLogoSurface && "bg-[#0a0a0a] py-2"
               )}
             >
               <Image
                 src={client.logoPath}
                 alt={client.name}
-                width={150}
-                height={48}
-                className="h-10 w-auto max-w-[140px] object-contain sm:h-11 sm:max-w-[155px]"
+                width={240}
+                height={80}
+                className="h-12 w-auto max-w-[150px] object-contain sm:h-20 sm:max-w-[240px]"
               />
             </div>
           ))}

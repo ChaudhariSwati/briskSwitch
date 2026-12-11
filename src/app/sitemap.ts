@@ -4,7 +4,7 @@ export const dynamic = "force-static";
 import { industries } from "@/data/industries";
 import { services } from "@/data/services";
 import { siteConfig } from "@/data/site";
-import { getAllBlogPosts, getAllWorkStudies } from "@/lib/mdx";
+import { getAllWorkStudies } from "@/lib/mdx";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url;
@@ -27,12 +27,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/work`,
       lastModified: now,
       changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: now,
-      changeFrequency: "weekly",
       priority: 0.8,
     },
     {
@@ -75,13 +69,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  const blogRoutes: MetadataRoute.Sitemap = getAllBlogPosts().map((post) => ({
-    url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: new Date(post.frontmatter.updatedAt ?? post.frontmatter.publishedAt),
-    changeFrequency: "monthly",
-    priority: 0.75,
-  }));
-
   const workRoutes: MetadataRoute.Sitemap = getAllWorkStudies().map((study) => ({
     url: `${baseUrl}/work/${study.slug}`,
     lastModified: new Date(study.frontmatter.publishedAt),
@@ -89,5 +76,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  return [...staticRoutes, ...industryRoutes, ...serviceRoutes, ...blogRoutes, ...workRoutes];
+  return [...staticRoutes, ...industryRoutes, ...serviceRoutes, ...workRoutes];
 }

@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as NavigationMenu from "@radix-ui/react-navigation-menu";
-import { ArrowRight, ChevronDown, Menu, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronDown, Menu, MessageCircle, Phone } from "lucide-react";
 import { BrandLogo } from "@/components/layout/brand-logo";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -65,45 +65,85 @@ export function SiteHeader() {
                   className="h-3.5 w-3.5 transition-transform duration-150 group-data-[state=open]:rotate-180"
                 />
               </NavigationMenu.Trigger>
-              <NavigationMenu.Content className="border-border bg-surface-elevated absolute top-full left-0 mt-2 w-[540px] rounded-[var(--radius-lg)] border p-4 shadow-[var(--shadow-lg)]">
-                <div className="mb-2 flex items-center justify-between px-2">
-                  <span className="text-text-muted text-xs font-semibold tracking-wider uppercase">
-                    Software & Services
-                  </span>
-                  <Link
-                    href="/solutions/solar-crm"
-                    className="text-accent-ink inline-flex items-center gap-1 text-xs font-semibold hover:underline"
-                  >
-                    Flagship Solar CRM <ArrowRight className="h-3 w-3" />
-                  </Link>
-                </div>
-                <ul className="grid grid-cols-2 gap-2">
-                  {navigation.solutionsMegaMenu.map((item) => (
-                    <li key={item.href}>
-                      <NavigationMenu.Link asChild>
-                        <Link
-                          href={item.href}
-                          className={cn(
-                            "hover:border-border hover:bg-surface-muted block rounded-[var(--radius-md)] border border-transparent p-3 transition-colors",
-                            pathname === item.href && "border-accent/40 bg-accent-subtle/40"
-                          )}
-                        >
-                          <div className="flex items-center gap-2">
-                            <span className="text-text text-sm font-semibold">{item.title}</span>
-                            {item.badge && (
-                              <span className="bg-accent-subtle text-accent-ink rounded-full px-2 py-0.5 text-[10px] font-semibold">
-                                {item.badge}
+              <NavigationMenu.Content className="border-border bg-surface-elevated absolute top-full left-0 mt-2 w-[620px] rounded-[var(--radius-lg)] border p-4 shadow-[var(--shadow-lg)]">
+                <div className="grid grid-cols-12 gap-4">
+                  {/* Left: Wide featured product panel */}
+                  <div className="col-span-6">
+                    <p className="text-text-muted mb-2 px-1 text-xs font-semibold tracking-wider uppercase">
+                      Product
+                    </p>
+                    <NavigationMenu.Link asChild>
+                      <Link
+                        href={navigation.solutionsFeaturedProduct.href}
+                        className={cn(
+                          "border-accent/30 bg-accent-subtle/35 hover:border-accent flex h-[calc(100%-1.5rem)] flex-col justify-between rounded-[var(--radius-md)] border p-4 transition-colors",
+                          pathname === navigation.solutionsFeaturedProduct.href &&
+                            "border-accent bg-accent-subtle/60"
+                        )}
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-text text-base font-bold">
+                              {navigation.solutionsFeaturedProduct.title}
+                            </span>
+                            {navigation.solutionsFeaturedProduct.badge && (
+                              <span className="bg-accent text-accent-foreground rounded-full px-2.5 py-0.5 text-[10px] font-bold">
+                                {navigation.solutionsFeaturedProduct.badge}
                               </span>
                             )}
                           </div>
-                          <p className="text-text-muted mt-1 text-xs leading-relaxed">
-                            {item.description}
+                          <p className="text-text-secondary mt-1.5 text-xs leading-relaxed">
+                            {navigation.solutionsFeaturedProduct.description}
                           </p>
-                        </Link>
-                      </NavigationMenu.Link>
-                    </li>
-                  ))}
-                </ul>
+                          <ul className="mt-3 space-y-1.5">
+                            {navigation.solutionsFeaturedProduct.highlights.map((point) => (
+                              <li
+                                key={point}
+                                className="text-text-secondary flex items-center gap-1.5 text-xs"
+                              >
+                                <CheckCircle2
+                                  aria-hidden="true"
+                                  className="text-accent-strong h-3.5 w-3.5 shrink-0"
+                                />
+                                <span>{point}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        <span className="text-accent-ink mt-4 inline-flex items-center gap-1 text-xs font-semibold">
+                          Explore Solar EPC CRM <ArrowRight aria-hidden="true" className="h-3 w-3" />
+                        </span>
+                      </Link>
+                    </NavigationMenu.Link>
+                  </div>
+
+                  {/* Right: Services list */}
+                  <div className="col-span-6">
+                    <p className="text-text-muted mb-2 px-2 text-xs font-semibold tracking-wider uppercase">
+                      Services
+                    </p>
+                    <ul className="space-y-1.5">
+                      {navigation.solutionsServicesMenu.map((item) => (
+                        <li key={item.href}>
+                          <NavigationMenu.Link asChild>
+                            <Link
+                              href={item.href}
+                              className={cn(
+                                "hover:border-border hover:bg-surface-muted block rounded-[var(--radius-md)] border border-transparent p-2.5 transition-colors",
+                                pathname === item.href && "border-accent/40 bg-accent-subtle/40"
+                              )}
+                            >
+                              <div className="text-text text-sm font-semibold">{item.title}</div>
+                              <p className="text-text-muted mt-0.5 text-xs leading-snug">
+                                {item.description}
+                              </p>
+                            </Link>
+                          </NavigationMenu.Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
               </NavigationMenu.Content>
             </NavigationMenu.Item>
 
@@ -145,7 +185,7 @@ export function SiteHeader() {
               </NavigationMenu.Content>
             </NavigationMenu.Item>
 
-            {/* 3-6: Work, Blog, About, Contact */}
+            {/* 3-6: Work, About, FAQ, Contact */}
             {navigation.topLinks.map((link) => {
               const isActive = pathname === link.href || pathname.startsWith(`${link.href}/`);
               return (
@@ -172,7 +212,7 @@ export function SiteHeader() {
         {/* Right Actions */}
         <div className="flex items-center gap-2.5">
           <Button asChild variant="outline-accent" size="sm" className="hidden px-5 sm:inline-flex">
-            <Link href="/contact#lead-form">Book a free demo</Link>
+            <Link href="/contact#lead-form">Book a demo</Link>
           </Button>
 
           {/* Mobile Drawer */}
@@ -186,7 +226,7 @@ export function SiteHeader() {
                 <Menu aria-hidden="true" className="h-5 w-5" />
               </button>
             </DialogTrigger>
-            <DialogContent className="overflow-y-auto">
+            <DialogContent className="overflow-y-auto pb-10">
               <DialogTitle className="sr-only">Site navigation</DialogTitle>
               <div className="mb-6 pr-8">
                 <BrandLogo showSubtitle />
@@ -195,21 +235,33 @@ export function SiteHeader() {
               <nav aria-label="Mobile navigation" className="flex flex-col gap-5">
                 <div>
                   <p className="text-text-muted mb-2 text-xs font-semibold tracking-wider uppercase">
-                    Solutions
+                    Product
+                  </p>
+                  <Link
+                    href={navigation.solutionsFeaturedProduct.href}
+                    className="border-accent/30 bg-accent-subtle/35 text-text flex items-center justify-between rounded-[var(--radius-md)] border px-3 py-2.5 text-sm font-semibold"
+                  >
+                    <span>{navigation.solutionsFeaturedProduct.title}</span>
+                    {navigation.solutionsFeaturedProduct.badge && (
+                      <span className="bg-accent text-accent-foreground rounded-full px-2 py-0.5 text-[10px] font-bold">
+                        {navigation.solutionsFeaturedProduct.badge}
+                      </span>
+                    )}
+                  </Link>
+                </div>
+
+                <div>
+                  <p className="text-text-muted mb-2 text-xs font-semibold tracking-wider uppercase">
+                    Services
                   </p>
                   <ul className="space-y-1">
-                    {navigation.solutionsMegaMenu.map((item) => (
+                    {navigation.solutionsServicesMenu.map((item) => (
                       <li key={item.href}>
                         <Link
                           href={item.href}
                           className="text-text hover:bg-surface-muted flex items-center justify-between rounded-[var(--radius-md)] px-3 py-2 text-sm font-medium"
                         >
                           <span>{item.title}</span>
-                          {item.badge && (
-                            <span className="bg-accent-subtle text-accent-ink rounded-full px-2 py-0.5 text-[10px] font-semibold">
-                              {item.badge}
-                            </span>
-                          )}
                         </Link>
                       </li>
                     ))}
@@ -220,7 +272,7 @@ export function SiteHeader() {
                   <p className="text-text-muted mb-2 text-xs font-semibold tracking-wider uppercase">
                     Industries
                   </p>
-                  <ul className="grid grid-cols-2 gap-1">
+                  <ul className="grid grid-cols-1 gap-1 min-[360px]:grid-cols-2">
                     {navigation.industriesMegaMenu.map((item) => (
                       <li key={item.href}>
                         <Link
@@ -251,7 +303,7 @@ export function SiteHeader() {
 
                 <div className="border-border mt-2 flex flex-col gap-2 border-t pt-4">
                   <Button asChild size="md" className="w-full">
-                    <Link href="/contact#lead-form">Book a free demo</Link>
+                    <Link href="/contact#lead-form">Book a demo</Link>
                   </Button>
                   <div className="grid grid-cols-2 gap-2">
                     <Button asChild variant="outline" size="sm">

@@ -802,11 +802,6 @@ export function AdminDashboard() {
                     </Link>
                   </li>
                   <li>
-                    <Link href="/blog" className="hover:text-accent-strong underline">
-                      Blog Articles (/blog)
-                    </Link>
-                  </li>
-                  <li>
                     <Link href="/contact" className="hover:text-accent-strong underline">
                       Contact &amp; Lead Form (/contact)
                     </Link>

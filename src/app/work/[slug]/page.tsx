@@ -5,12 +5,21 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
 import { JsonLd } from "@/components/layout/json-ld";
 import { MdxContent } from "@/components/mdx/mdx-content";
+import { WorkCaseStudyVisual } from "@/components/sections/work-case-study-visual";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/data/site";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { getAllWorkStudies, getRealWorkImagePath, getWorkStudyBySlug } from "@/lib/mdx";
 import { buildMetadata } from "@/lib/seo";
+
+const INTERACTIVE_SLUGS = new Set([
+  "solar-epc-operations-platform",
+  "whatsapp-lead-amc-automation",
+  "clinic-patient-queue-billing",
+  "solar-epc-lead-website",
+  "switchgear-inventory-dispatch",
+]);
 
 export function generateStaticParams() {
   return getAllWorkStudies().map((study) => ({ slug: study.slug }));
@@ -82,7 +91,14 @@ export default async function WorkStudyPage({ params }: { params: Promise<{ slug
             </div>
           </header>
 
-          {imageSrc && (
+          {INTERACTIVE_SLUGS.has(study.slug) ? (
+            <figure className="border-border rounded-[var(--radius-xl)] border bg-[#fff8ee]/70 p-6 sm:p-8">
+              <WorkCaseStudyVisual slug={study.slug} />
+              <figcaption className="text-text-muted mt-6 text-center text-xs">
+                Interactive workflow preview — click controls above to explore live states.
+              </figcaption>
+            </figure>
+          ) : imageSrc ? (
             <figure className="border-border bg-surface relative overflow-hidden rounded-[var(--radius-xl)] border">
               {!realPng && (
                 <Badge
@@ -105,7 +121,7 @@ export default async function WorkStudyPage({ params }: { params: Promise<{ slug
                 </figcaption>
               )}
             </figure>
-          )}
+          ) : null}
 
           <div className="border-accent/30 bg-accent-subtle/40 rounded-[var(--radius-lg)] border p-5">
             <p className="text-accent-ink font-mono text-xs font-semibold tracking-wider uppercase">
@@ -149,7 +165,7 @@ export default async function WorkStudyPage({ params }: { params: Promise<{ slug
             </div>
             <Button asChild size="lg">
               <Link href="/contact#lead-form">
-                Book a free demo <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                Book a demo <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
               </Link>
             </Button>
           </div>

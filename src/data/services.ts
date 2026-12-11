@@ -5,6 +5,11 @@ export interface ServiceDeliverable {
   description: string;
 }
 
+export interface ServiceWorkflowStep {
+  title: string;
+  description: string;
+}
+
 export interface ServiceConfig {
   slug: "custom-software" | "websites" | "ai-automation";
   name: string;
@@ -13,9 +18,14 @@ export interface ServiceConfig {
   seoDescription: string;
   keywords: string[];
   heroLead: string;
+  timeline: string;
+  timelineNote: string;
+  startingPrice: string;
+  priceNote: string;
+  caseStudySlug: string;
   idealFor: string[];
   deliverables: ServiceDeliverable[];
-  workflow: string[];
+  workflow: ServiceWorkflowStep[];
   faqs: { question: string; answer: string }[];
   defaultBusinessType: (typeof BUSINESS_TYPE_OPTIONS)[number];
 }
@@ -23,28 +33,33 @@ export interface ServiceConfig {
 export const services: ServiceConfig[] = [
   {
     slug: "custom-software",
-    name: "Custom Software & ERP",
-    h1: "Custom Business Software & ERP Development in Nagpur",
-    seoTitle: "Custom Software Development in Nagpur — Tailored ERP & Portals",
+    name: "Custom Software",
+    h1: "Custom Business Software Built Around Your Team",
+    seoTitle: "Custom Software Development in Nagpur — Tailored Business Systems",
     seoDescription:
-      "Bespoke web applications, billing ledgers, inventory portals, and internal ERPs built in Nagpur by Setu Solution. No per-seat SaaS lock-in.",
+      "Bespoke web applications, billing ledgers, inventory portals, and internal software built in Nagpur by Setu Solution. No per-seat SaaS lock-in.",
     keywords: [
       "custom software company Nagpur",
-      "custom ERP development Nagpur",
+      "custom business software Nagpur",
       "business software developers Maharashtra",
     ],
     heroLead:
-      "When spreadsheets slow your team down and generic SaaS forces workarounds, we build fast, role-based software matched to how your business actually runs.",
+      "When spreadsheets slow your staff down and off-the-shelf software forces daily workarounds, we build fast, simple tools matched to how your business actually runs.",
+    timeline: "3–6 weeks",
+    timelineNote: "First working module goes live for your team in around 2 weeks.",
+    startingPrice: "Starts at ₹45,000",
+    priceNote: "One-time build scope based on modules and staff roles—zero per-seat fees.",
+    caseStudySlug: "switchgear-inventory-dispatch",
     idealFor: [
       "Manufacturers and distributors tracking raw material, BOMs, and dispatch",
       "Multi-branch service businesses needing unified billing and owner dashboards",
-      "Growing teams paying too much for per-seat SaaS subscriptions they barely use",
+      "Growing teams paying too much for per-seat software subscriptions they barely use",
     ],
     deliverables: [
       {
         title: "Role-Based Dashboards",
         description:
-          "Clean interfaces for reception, field technicians, accounts, and directors—showing each person only what they need.",
+          "Clean screens for reception, field staff, accounts, and directors—showing each person only what they need.",
       },
       {
         title: "GST Billing & Custom PDFs",
@@ -54,115 +69,155 @@ export const services: ServiceConfig[] = [
       {
         title: "Inventory & Approval Flows",
         description:
-          "Track stock movement, reorder levels, purchase approvals, and vendor ledgers with full audit history.",
+          "Track stock movement, low-stock alerts, purchase approvals, and vendor ledgers with full history.",
       },
       {
         title: "Data Migration & Export",
         description:
-          "Import existing Excel/CSV records cleanly and keep full ownership with one-click exports anytime.",
+          "Import existing Excel records cleanly and keep full ownership with one-click Excel/CSV exports anytime.",
       },
     ],
     workflow: [
-      "On-Site / Video Workflow Audit",
-      "Database & Screen Prototype",
-      "Weekly Build Milestones",
-      "Data Import & Staff Training",
-      "Post-Launch Support",
+      {
+        title: "Workflow Audit",
+        description: "We sit with your team in Nagpur or on a call to map your registers, Excel files, and bottlenecks.",
+      },
+      {
+        title: "Screen Walkthrough",
+        description: "Review clickable screens and approve every field before full engineering starts.",
+      },
+      {
+        title: "Weekly Builds",
+        description: "Test live updates every week so nothing feels unfamiliar at launch.",
+      },
+      {
+        title: "Data Import & Training",
+        description: "We import your existing sheets and train your staff in person.",
+      },
+      {
+        title: "Same-Day Support",
+        description: "Direct phone and WhatsApp access to our engineers whenever business rules change.",
+      },
     ],
     faqs: [
       {
-        question: "Do we own the database and have full export rights?",
+        question: "Do we own our data and have full export rights?",
         answer:
-          "Yes. Your business data resides in a dedicated database with structured backups and full CSV/SQL export access.",
+          "Yes. Your business data lives in your own dedicated database with regular backups and one-click Excel/CSV export access anytime.",
       },
       {
-        question: "Can we start with one department and add modules later?",
+        question: "Can we start with one department and add more later?",
         answer:
-          "Yes. Most clients launch one core bottleneck first—such as quotations or billing—and expand into inventory, HR, or service tracking in phase two.",
+          "Yes. Most clients launch one core bottleneck first—such as quotations or billing—and expand into inventory, attendance, or service tracking in phase two.",
       },
     ],
     defaultBusinessType: "Other Custom Software",
   },
   {
     slug: "websites",
-    name: "High-Converting Business Websites",
-    h1: "Business Website Design & Development in Nagpur",
-    seoTitle: "Website Development Company in Nagpur — Fast, SEO-Ready Sites",
+    name: "Websites",
+    h1: "Fast Business Websites Built to Win Local Enquiries",
+    seoTitle: "Website Development Company in Nagpur — Fast, Google-Ready Sites",
     seoDescription:
-      "Modern Next.js business websites engineered in Nagpur for speed, local Google SEO, and direct WhatsApp and form enquiries.",
+      "Modern, fast-loading business websites engineered in Nagpur for speed, local Google search visibility, and direct WhatsApp and form enquiries.",
     keywords: [
       "website development Nagpur",
       "business website designer Nagpur",
-      "Next.js web development India",
+      "fast business website India",
     ],
     heroLead:
-      "Fast-loading, mobile-first websites engineered to rank for local searches and turn visitors into WhatsApp conversations, calls, and qualified enquiries.",
+      "Fast-loading, mobile-first websites built to rank on Google for local searches and turn visitors into WhatsApp conversations, calls, and qualified enquiries.",
+    timeline: "1–2 weeks",
+    timelineNote: "Includes page writing support, mobile speed checks, and launch.",
+    startingPrice: "Starts at ₹18,000",
+    priceNote: "Transparent one-time setup with no bloated plugins or surprise retainers.",
+    caseStudySlug: "solar-epc-lead-website",
     idealFor: [
-      "Solar EPCs, clinics, schools, and builders outgrowing slow WordPress templates",
+      "Solar EPCs, clinics, schools, and builders outgrowing slow template websites",
       "B2B manufacturers needing clear product catalogs and dealer enquiry flows",
-      "Local brands targeting Nagpur and Vidarbha search visibility",
+      "Local brands targeting Nagpur and Vidarbha Google search visibility",
     ],
     deliverables: [
       {
-        title: "Mobile-First Speed & Core Web Vitals",
+        title: "Fast Mobile Loading",
         description:
-          "Built with modern static generation, optimized images, and clean markup so pages open quickly even on mobile data.",
+          "Pages open quickly on any phone or slow mobile data, so buyers never leave before reading your offer.",
       },
       {
-        title: "Local SEO & Structured Data",
+        title: "Local Google Search Setup",
         description:
-          "Per-page metadata, LocalBusiness JSON-LD, semantic headings, sitemaps, and clean regional service pages.",
+          "Proper page titles, Nagpur & city service pages, Google-friendly business details, and clean site structure.",
       },
       {
         title: "Lead Capture & WhatsApp Routing",
         description:
-          "Validated enquiry forms with spam protection, instant email delivery, and prefilled WhatsApp follow-ups.",
+          "Spam-protected enquiry forms with instant email alerts and one-tap WhatsApp messages pre-filled for sales.",
       },
       {
         title: "Easy Content Updates",
         description:
-          "Structured CMS/MDX setup so adding case studies, blogs, or new service offerings stays straightforward.",
+          "Update case studies, photos, and service offerings cleanly without needing a developer for small edits.",
       },
     ],
     workflow: [
-      "Positioning & Page Architecture",
-      "Copy & Visual System",
-      "Responsive Build & SEO Schema",
-      "Speed & Accessibility Audit",
-      "Domain & Analytics Launch",
+      {
+        title: "Offer & Page Plan",
+        description: "We clarify what your buyers need to see in the first 10 seconds to trust you.",
+      },
+      {
+        title: "Copy & Visual Design",
+        description: "Clean layout, real client logos, and clear buttons built around enquiries.",
+      },
+      {
+        title: "Mobile & Google Setup",
+        description: "Every page is tuned for phone screens and local Google search terms.",
+      },
+      {
+        title: "Speed & Form Testing",
+        description: "We verify fast loading and test every WhatsApp and email enquiry path.",
+      },
+      {
+        title: "Domain & Launch",
+        description: "We connect your domain, security lock (HTTPS), and visitor tracking for you.",
+      },
     ],
     faqs: [
       {
         question: "Why not use a generic drag-and-drop template?",
         answer:
-          "Bloated templates often load slowly on phones, rely on dozens of fragile plugins, and look identical to competitors. Custom-built sites stay fast, secure, and tailored to your buyers.",
+          "Heavy templates often load slowly on phones, rely on dozens of fragile plugins, and look identical to competitors. Custom-built sites stay fast, secure, and tailored to your buyers.",
       },
       {
-        question: "Do you handle domain, SSL, and hosting setup?",
+        question: "Do you handle domain, security lock, and hosting setup?",
         answer:
-          "Yes. We configure DNS, HTTPS certificates, analytics, and automated deployments so you do not have to manage server settings.",
+          "Yes. We connect your domain name, HTTPS security lock, and analytics so you do not have to manage any technical settings.",
       },
     ],
     defaultBusinessType: "Website / AI Automation",
   },
   {
     slug: "ai-automation",
-    name: "AI Chatbots & Workflow Automation",
-    h1: "AI Chatbots & Business Workflow Automation in Nagpur",
+    name: "AI Automation",
+    h1: "AI Chatbots & Workflow Automation That Save Staff Hours",
     seoTitle: "AI Chatbots & Workflow Automation in Nagpur — WhatsApp & CRM",
     seoDescription:
-      "Practical AI chatbots and WhatsApp workflow automation for Indian SMBs. Qualify leads, send payment/AMC reminders, and sync directly with your CRM.",
+      "Practical AI chatbots and WhatsApp workflow automation for Indian SMBs. Qualify leads, send payment and AMC reminders, and sync directly with your CRM.",
     keywords: [
       "AI chatbot development Nagpur",
       "WhatsApp workflow automation India",
       "business automation Nagpur",
     ],
     heroLead:
-      "Practical automation that saves your staff repetitive follow-up work—connecting WhatsApp enquiries, quotation PDFs, payment reminders, and AI assistants directly to your CRM.",
+      "Practical automation that takes repetitive follow-up work off your staff—connecting WhatsApp enquiries, quotation PDFs, payment reminders, and smart assistants straight to your CRM.",
+    timeline: "1–3 weeks",
+    timelineNote: "Tested thoroughly on real customer questions before going live.",
+    startingPrice: "Starts at ₹15,000",
+    priceNote: "Scoped by the workflows and WhatsApp or CRM connections you need.",
+    caseStudySlug: "whatsapp-lead-amc-automation",
     idealFor: [
       "Solar EPCs qualifying rooftop enquiries (monthly bill, city, roof type) automatically",
       "Clinics, gyms, and schools sending scheduled appointment, fee, or renewal nudges",
-      "Sales teams syncing Meta/Google ad leads straight into CRM pipelines without CSV exports",
+      "Sales teams routing Meta/Google ad leads straight into CRM pipelines without Excel exports",
     ],
     deliverables: [
       {
@@ -171,14 +226,14 @@ export const services: ServiceConfig[] = [
           "Collect customer name, location, and requirement details automatically before handing warm leads to your sales desk.",
       },
       {
-        title: "Knowledge-Base Q&A Assistants",
+        title: "Approved Q&A Assistants",
         description:
-          "Answer common pricing, product spec, or subsidy questions accurately from your verified documents—with human handoff anytime.",
+          "Answer common pricing, product spec, or subsidy questions accurately from your approved company info—with human handoff anytime.",
       },
       {
-        title: "CRM & Webhook Pipelines",
+        title: "Leads flow into your CRM automatically",
         description:
-          "Connect website forms, ad leads, Google Sheets, and billing triggers so nothing needs manual copy-pasting.",
+          "Website forms, ad leads, Google Sheets, and billing updates sync directly so nobody wastes time copy-pasting.",
       },
       {
         title: "Scheduled Reminder Workflows",
@@ -187,22 +242,37 @@ export const services: ServiceConfig[] = [
       },
     ],
     workflow: [
-      "Repetitive Task Audit",
-      "Prompt & Guardrail Design",
-      "CRM / WhatsApp API Wiring",
-      "Edge-Case & Handoff Testing",
-      "Live Monitoring",
+      {
+        title: "Repetitive Work Audit",
+        description: "Spot which daily WhatsApp replies, data entry, and reminders cost the most hours.",
+      },
+      {
+        title: "Reply Rules & Safety Checks",
+        description: "Define exact answers, lead questions, and clear rules so pricing stays accurate.",
+      },
+      {
+        title: "Connect WhatsApp & CRM",
+        description: "Link incoming enquiries, sheets, and reminders into one automatic flow.",
+      },
+      {
+        title: "Real-World Testing",
+        description: "Test tricky questions and verify smooth handover to your human staff.",
+      },
+      {
+        title: "Go Live & Monitor",
+        description: "Launch with activity logs so you can see every qualified lead and reminder sent.",
+      },
     ],
     faqs: [
       {
-        question: "Will an AI chatbot hallucinate wrong prices or fake promises?",
+        question: "Will an AI assistant give wrong prices or make fake promises?",
         answer:
-          "We enforce strict document grounding and deterministic form steps for pricing and specs, and automatically route uncertain queries to your human team.",
+          "No. We lock pricing and specs to your approved company rules, use step-by-step questions for estimates, and pass uncertain messages straight to your team.",
       },
       {
         question: "Can automation connect to our existing software or spreadsheets?",
         answer:
-          "Yes. We build connectors via webhooks, REST APIs, or scheduled syncs so your current tools keep working together.",
+          "Yes. We connect with your existing CRM, billing tool, or Google Sheets so your current tools keep working together automatically.",
       },
     ],
     defaultBusinessType: "Website / AI Automation",

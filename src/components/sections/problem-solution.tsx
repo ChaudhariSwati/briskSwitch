@@ -15,16 +15,16 @@ const systemPoints = [
 
 export function ProblemSolutionSection() {
   return (
-    <section className="border-border border-b py-16 sm:py-20">
+    <section className="border-border border-b py-12 sm:py-20">
       <div className="container-page">
         <Reveal className="mx-auto max-w-2xl space-y-3 text-center">
           <p className="text-accent-strong font-mono text-xs font-semibold tracking-wider uppercase">
             Why Businesses Switch
           </p>
-          <h2 className="text-3xl font-semibold sm:text-4xl">
+          <h2 className="text-2xl font-semibold sm:text-4xl">
             Replace the Excel-and-WhatsApp juggling
           </h2>
-          <p className="text-text-secondary text-base">
+          <p className="text-text-secondary text-sm sm:text-base">
             Move out of scattered spreadsheets and chat screenshots into one reliable system your
             staff actually opens every morning.
           </p>

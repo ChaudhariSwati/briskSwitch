@@ -18,7 +18,9 @@ export function AnimatedCounter({ claimId, className }: AnimatedCounterProps) {
   const ref = React.useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
   const prefersReduced = useReducedMotion();
-  const [displayValue, setDisplayValue] = React.useState(0);
+  const [displayValue, setDisplayValue] = React.useState(
+    claim && claim.verified ? claim.value : 0
+  );
 
   React.useEffect(() => {
     if (!claim || !claim.verified) return;

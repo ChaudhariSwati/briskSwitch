@@ -5,16 +5,16 @@ import { testimonials } from "@/data/testimonials";
 
 export function TestimonialsSection() {
   return (
-    <section className="border-border bg-surface/50 border-b py-16 sm:py-20">
-      <div className="container-page space-y-10">
+    <section className="border-border bg-surface/50 border-b py-12 sm:py-20">
+      <div className="container-page space-y-8 sm:space-y-10">
         <Reveal className="max-w-2xl space-y-3">
           <p className="text-accent-ink font-mono text-xs font-semibold tracking-wider uppercase">
             Client Feedback
           </p>
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+          <h2 className="text-2xl font-bold tracking-tight sm:text-4xl">
             Built alongside local business owners.
           </h2>
-          <p className="text-text-secondary text-base">
+          <p className="text-text-secondary text-sm sm:text-base">
             We only publish real, signed client quotes. Verified partner stories are being added as
             each rollout completes.
           </p>

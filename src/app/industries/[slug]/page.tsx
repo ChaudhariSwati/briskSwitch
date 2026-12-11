@@ -99,14 +99,13 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           <div className="flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg">
               <Link href="#industry-demo-form">
-                Request {industry.shortName} demo{" "}
-                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                Book a demo <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
               </Link>
             </Button>
             <Button asChild variant="outline" size="lg">
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                <MessageCircle aria-hidden="true" className="text-success h-4 w-4" />
-                Chat on WhatsApp
+                <MessageCircle aria-hidden="true" className="text-success h-4 w-4 shrink-0" />
+                WhatsApp us
               </a>
             </Button>
           </div>

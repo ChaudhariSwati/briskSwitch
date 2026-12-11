@@ -2,10 +2,19 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { WorkCaseStudyVisual } from "@/components/sections/work-case-study-visual";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getAllWorkStudies, getRealWorkImagePath } from "@/lib/mdx";
 import { buildMetadata } from "@/lib/seo";
+
+const INTERACTIVE_SLUGS = new Set([
+  "solar-epc-operations-platform",
+  "whatsapp-lead-amc-automation",
+  "clinic-patient-queue-billing",
+  "solar-epc-lead-website",
+  "switchgear-inventory-dispatch",
+]);
 
 export const metadata: Metadata = buildMetadata({
   title: "Work & Case Studies — Custom Software & Solar CRM",
@@ -80,7 +89,11 @@ export default function WorkIndexPage() {
                   </div>
                 </div>
 
-                {imageSrc && (
+                {INTERACTIVE_SLUGS.has(study.slug) ? (
+                  <div className="lg:col-span-5">
+                    <WorkCaseStudyVisual slug={study.slug} />
+                  </div>
+                ) : imageSrc ? (
                   <div className="border-border bg-bg relative overflow-hidden rounded-[var(--radius-lg)] border lg:col-span-5">
                     {!realPng && (
                       <Badge
@@ -98,7 +111,7 @@ export default function WorkIndexPage() {
                       className="h-auto w-full object-cover"
                     />
                   </div>
-                )}
+                ) : null}
               </article>
             );
           })}

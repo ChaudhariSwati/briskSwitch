@@ -90,13 +90,13 @@ export default function SolarCrmPage() {
               <div className="flex flex-col gap-3 sm:flex-row">
                 <Button asChild size="lg">
                   <Link href="#solar-demo-form">
-                    Book a Solar CRM demo <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                    Book a demo <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
                   </Link>
                 </Button>
                 <Button asChild variant="outline" size="lg">
                   <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                    <MessageCircle aria-hidden="true" className="text-success h-4 w-4" />
-                    WhatsApp for pricing
+                    <MessageCircle aria-hidden="true" className="text-success h-4 w-4 shrink-0" />
+                    WhatsApp us
                   </a>
                 </Button>
               </div>

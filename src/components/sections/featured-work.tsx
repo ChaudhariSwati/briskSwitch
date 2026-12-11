@@ -7,17 +7,17 @@ import { featuredWorkPreviews } from "@/data/work-previews";
 
 export function FeaturedWorkSection() {
   return (
-    <section className="border-border border-b py-16 sm:py-20">
-      <div className="container-page space-y-10">
+    <section className="border-border border-b py-12 sm:py-20">
+      <div className="container-page space-y-8 sm:space-y-10">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <Reveal className="max-w-2xl space-y-3">
             <p className="text-accent-ink font-mono text-xs font-semibold tracking-wider uppercase">
               Selected Work
             </p>
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+            <h2 className="text-2xl font-bold tracking-tight sm:text-4xl">
               Practical systems built for real operations.
             </h2>
-            <p className="text-text-secondary text-base">
+            <p className="text-text-secondary text-sm sm:text-base">
               See how we structure problem-solving across Solar EPC teams, healthcare clinics, and
               industrial distributors.
             </p>

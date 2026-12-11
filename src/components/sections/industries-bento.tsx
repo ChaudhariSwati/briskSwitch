@@ -29,14 +29,14 @@ const INDUSTRY_ICONS: Record<IndustryConfig["slug"], LucideIcon> = {
 
 export function IndustriesBentoSection() {
   return (
-    <section className="border-border border-b py-16 sm:py-20">
-      <div className="container-page space-y-10">
+    <section className="border-border border-b py-12 sm:py-20">
+      <div className="container-page space-y-8 sm:space-y-10">
         <Reveal className="max-w-2xl space-y-3">
           <Badge variant="default">Also Built For</Badge>
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Tailored software for local & regional industries.
+          <h2 className="text-2xl font-bold tracking-tight sm:text-4xl">
+            Tailored software for local &amp; regional industries.
           </h2>
-          <p className="text-text-secondary text-base">
+          <p className="text-text-secondary text-sm sm:text-base">
             Alongside our flagship Solar EPC CRM, we build focused operational systems for schools,
             healthcare, retail, hospitality, and real estate teams in Nagpur and across India.
           </p>

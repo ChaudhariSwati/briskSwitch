@@ -9,6 +9,10 @@ export interface NavDropdownItem {
   badge?: string;
 }
 
+export interface NavFeaturedProduct extends NavDropdownItem {
+  highlights: string[];
+}
+
 export const siteConfig = {
   locale: "en" as Locale,
   name: "Setu Solution",
@@ -81,30 +85,31 @@ export const siteConfig = {
 } as const;
 
 export const navigation = {
-  solutionsMegaMenu: [
+  solutionsFeaturedProduct: {
+    title: "Solar EPC CRM",
+    description: "Lead to subsidy to AMC, in one system.",
+    href: "/solutions/solar-crm",
+    badge: "Flagship",
+    highlights: [
+      "Site survey & shadow checks",
+      "DCR / WCR & PM Surya Ghar",
+      "Zero per-seat SaaS fees",
+    ],
+  } satisfies NavFeaturedProduct,
+  solutionsServicesMenu: [
     {
-      title: "Solar EPC CRM",
-      description:
-        "Flagship end-to-end CRM from lead & site survey to DCR/WCR, PM Surya Ghar tracking & AMC.",
-      href: "/solutions/solar-crm",
-      badge: "Flagship",
-    },
-    {
-      title: "Custom Software & ERP",
-      description:
-        "Tailored internal tools, billing, inventory, and role-based portals built around your process.",
+      title: "Custom Software",
+      description: "Tailored billing, inventory, and portals for your team.",
       href: "/services/custom-software",
     },
     {
-      title: "Business Websites",
-      description:
-        "Fast, SEO-structured websites built to convert local enquiries via WhatsApp and forms.",
+      title: "Websites",
+      description: "Fast local websites built for Google and WhatsApp.",
       href: "/services/websites",
     },
     {
-      title: "AI Chatbots & Automation",
-      description:
-        "WhatsApp qualification bots, invoice alerts, and automated follow-ups connected to your CRM.",
+      title: "AI Automation",
+      description: "WhatsApp lead bots and reminders synced to CRM.",
       href: "/services/ai-automation",
     },
   ] satisfies NavDropdownItem[],
@@ -155,8 +160,8 @@ export const navigation = {
   ] satisfies NavDropdownItem[],
   topLinks: [
     { label: "Work", href: "/work" },
-    { label: "Blog", href: "/blog" },
     { label: "About", href: "/about" },
+    { label: "FAQ", href: "/#faq" },
     { label: "Contact", href: "/contact" },
   ],
   footerColumns: {
@@ -164,7 +169,7 @@ export const navigation = {
       { label: "Solar EPC CRM", href: "/solutions/solar-crm" },
       { label: "Custom Software", href: "/services/custom-software" },
       { label: "Websites", href: "/services/websites" },
-      { label: "AI & Automation", href: "/services/ai-automation" },
+      { label: "AI Automation", href: "/services/ai-automation" },
     ],
     industries: [
       { label: "School ERP", href: "/industries/school-erp" },
@@ -177,7 +182,6 @@ export const navigation = {
     ],
     company: [
       { label: "Case Studies", href: "/work" },
-      { label: "Blog", href: "/blog" },
       { label: "About Setu Solution", href: "/about" },
       { label: "Contact", href: "/contact" },
       { label: "Privacy Policy", href: "/privacy" },

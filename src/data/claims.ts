@@ -33,9 +33,9 @@ export const claims: Record<string, ClaimRecord> = {
   nagpurClientsListed: {
     id: "nagpurClientsListed",
     label: "Active client logos showcased",
-    value: 9,
+    value: 12,
     verified: true,
-    sourceNote: "Matches the 9 named client partners provided by Setu Solution.",
+    sourceNote: "Matches the 12 named client partners provided by Setu Solution.",
   },
   // Unverified stats remain gated so they never appear as fabricated marketing numbers
   projectsDelivered: {

@@ -27,9 +27,13 @@ import {
 
 interface LeadFormProps {
   defaultBusinessType?: (typeof BUSINESS_TYPE_OPTIONS)[number];
+  submitLabel?: string;
 }
 
-export function LeadForm(_props: LeadFormProps) {
+export function LeadForm({
+  defaultBusinessType,
+  submitLabel = "Book a demo",
+}: LeadFormProps) {
   const [serverError, setServerError] = React.useState<string | null>(null);
   const [copied, setCopied] = React.useState(false);
   const [successState, setSuccessState] = React.useState<{
@@ -52,7 +56,7 @@ export function LeadForm(_props: LeadFormProps) {
     defaultValues: {
       name: "",
       phone: "",
-      businessType: undefined,
+      businessType: defaultBusinessType,
       budgetRange: undefined,
       details: "",
       companyWebsite: "",
@@ -465,7 +469,7 @@ export function LeadForm(_props: LeadFormProps) {
           ) : (
             <>
               <Send aria-hidden="true" className="h-4 w-4" />
-              Book a free demo
+              {submitLabel}
             </>
           )}
         </Button>

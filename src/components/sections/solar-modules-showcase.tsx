@@ -86,13 +86,13 @@ export function SolarModulesShowcase() {
   const ActiveIcon = MODULE_ICONS[activeModule.iconKey];
 
   return (
-    <div className="border-border bg-bg border-t py-14 sm:py-16">
-      <div className="container-page space-y-8">
+    <div className="border-border bg-bg border-t py-12 sm:py-16">
+      <div className="container-page space-y-6 sm:space-y-8">
         {/* Header & Category Pills */}
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl space-y-3">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl space-y-2.5 sm:space-y-3">
             <Badge variant="accent">
-              <Sun aria-hidden="true" className="h-3 w-3" />
+              <Sun aria-hidden="true" className="h-3 w-3 shrink-0" />
               21 Integrated Modules • Solar EPC CRM
             </Badge>
             <h2 className="text-text text-2xl font-bold sm:text-3xl">
@@ -107,7 +107,7 @@ export function SolarModulesShowcase() {
           <div
             role="tablist"
             aria-label="Filter Solar CRM modules by category"
-            className="flex flex-wrap items-center gap-2"
+            className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible sm:pb-0"
           >
             {CATEGORIES.map((category) => {
               const isSelected = selectedCategory === category;
@@ -144,8 +144,8 @@ export function SolarModulesShowcase() {
           </div>
         </div>
 
-        {/* Dynamic 4-Column Module Card Grid */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Dynamic Module Card Grid (2-col on mobile phones >=380px, 4-col on desktop) */}
+        <div className="grid grid-cols-1 gap-2.5 min-[380px]:grid-cols-2 sm:gap-3 lg:grid-cols-4">
           {visibleModules.map((mod) => {
             const Icon = MODULE_ICONS[mod.iconKey];
             const isActive = activeModule.id === mod.id;
@@ -157,7 +157,7 @@ export function SolarModulesShowcase() {
                 onClick={() => setActiveId(mod.id)}
                 onMouseEnter={() => setActiveId(mod.id)}
                 className={cn(
-                  "group flex cursor-pointer items-center gap-3.5 rounded-[var(--radius-lg)] border p-3.5 text-left transition-all duration-150",
+                  "group flex cursor-pointer items-center gap-2.5 rounded-[var(--radius-lg)] border p-2.5 text-left transition-all duration-150 sm:gap-3.5 sm:p-3.5",
                   isActive
                     ? "border-accent bg-surface shadow-[var(--shadow-sm)]"
                     : "border-border bg-surface hover:border-accent/50"
@@ -166,25 +166,25 @@ export function SolarModulesShowcase() {
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] transition-colors",
+                    "flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius-md)] transition-colors sm:h-11 sm:w-11",
                     isActive
                       ? "bg-accent text-white"
                       : "bg-accent-subtle text-accent-strong group-hover:bg-accent group-hover:text-white"
                   )}
                 >
-                  <Icon className="h-5 w-5" />
+                  <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                 </span>
 
                 <span className="min-w-0">
                   <span
                     className={cn(
-                      "block text-sm leading-snug font-bold transition-colors",
+                      "block text-xs leading-snug font-bold transition-colors sm:text-sm",
                       isActive ? "text-accent-strong" : "text-text"
                     )}
                   >
                     {mod.title}
                   </span>
-                  <span className="text-text-muted mt-0.5 block font-mono text-[10px] font-medium tracking-wider uppercase">
+                  <span className="text-text-muted mt-0.5 block truncate font-mono text-[9.5px] font-medium tracking-wider uppercase sm:text-[10px]">
                     {mod.subtitle}
                   </span>
                 </span>
@@ -198,7 +198,7 @@ export function SolarModulesShowcase() {
           role="region"
           aria-live="polite"
           aria-label={`Selected module details: ${activeModule.title}`}
-          className="border-border-strong bg-surface grid gap-6 rounded-[var(--radius-xl)] border p-6 shadow-[var(--shadow-sm)] lg:grid-cols-12 lg:items-center"
+          className="border-border-strong bg-surface grid gap-5 rounded-[var(--radius-xl)] border p-4 shadow-[var(--shadow-sm)] sm:gap-6 sm:p-6 lg:grid-cols-12 lg:items-center"
         >
           <div className="flex items-start gap-4 lg:col-span-7">
             <div className="bg-accent flex h-12 w-12 shrink-0 items-center justify-center rounded-[var(--radius-md)] text-white">
@@ -237,7 +237,7 @@ export function SolarModulesShowcase() {
                 </Link>
               </Button>
               <Button asChild variant="outline" size="sm">
-                <Link href="#lead-form">Book a free demo</Link>
+                <Link href="#lead-form">Book a demo</Link>
               </Button>
             </div>
           </div>

@@ -7,8 +7,8 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-accent/20 relative overflow-hidden border-t bg-gradient-to-br from-[#fff8ee] via-[#fff4e3] to-[#ffebd2]/80 pb-28 md:pb-20">
-      <div className="container-page relative z-10 py-12 md:py-16">
+    <footer className="border-accent/20 relative overflow-hidden border-t bg-gradient-to-br from-[#fff8ee] via-[#fff4e3] to-[#ffebd2]/80 pb-24 md:pb-20">
+      <div className="container-page relative z-10 py-10 sm:py-12 md:py-16">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {/* Column 1: Brand & Nagpur Contact */}
           <div className="space-y-4">
@@ -150,7 +150,7 @@ export function SiteFooter() {
         aria-hidden="true"
         className="pointer-events-none relative z-0 -mt-2 flex w-full justify-center overflow-hidden select-none"
       >
-        <p className="font-display translate-y-[14%] text-[clamp(3rem,15vw,32rem)] leading-[0.84] font-extrabold tracking-normal whitespace-nowrap text-[#ff7a00]/[0.09] sm:text-[clamp(4.25rem,15.25vw,32rem)]">
+        <p className="font-display translate-y-[14%] text-[clamp(2.5rem,14.5vw,32rem)] leading-[0.84] font-extrabold tracking-normal whitespace-nowrap text-[#ff7a00]/[0.09] sm:text-[clamp(4.25rem,15.25vw,32rem)]">
           Setu Solution
         </p>
       </div>

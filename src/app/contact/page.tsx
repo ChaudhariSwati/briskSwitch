@@ -113,7 +113,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="bg-surface mx-auto w-full max-w-[680px] rounded-2xl border border-[#e5e7eb] p-8 shadow-[var(--shadow-md)] sm:p-10 lg:col-span-7">
+          <div className="bg-surface mx-auto w-full max-w-[680px] rounded-2xl border border-[#e5e7eb] p-5 shadow-[var(--shadow-md)] sm:p-10 lg:col-span-7">
             <h2 className="text-text mb-2 text-2xl font-bold">Request a demo or quote</h2>
             <p className="text-text-secondary mb-6 text-sm">
               Tell us a little about your business and preferred budget range.

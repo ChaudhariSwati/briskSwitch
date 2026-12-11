@@ -96,32 +96,6 @@ export function faqPageJsonLd(faqs: { question: string; answer: string }[]) {
   };
 }
 
-export function articleJsonLd(params: {
-  title: string;
-  description: string;
-  url: string;
-  datePublished: string;
-  authorName: string;
-}) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: params.title,
-    description: params.description,
-    url: params.url,
-    datePublished: params.datePublished,
-    author: {
-      "@type": "Person",
-      name: params.authorName,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      url: siteConfig.url,
-    },
-  };
-}
-
 export function breadcrumbJsonLd(items: { name: string; url: string }[]) {
   return {
     "@context": "https://schema.org",

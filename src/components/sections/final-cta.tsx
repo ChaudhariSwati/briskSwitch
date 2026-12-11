@@ -18,7 +18,7 @@ export function FinalCtaSection() {
       <div className="container-page">
         <div className="bg-surface grid gap-8 rounded-2xl border border-[#e5e7eb] p-6 shadow-[var(--shadow-md)] sm:p-10 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-5">
-            <Badge variant="accent">Book a Free Demo</Badge>
+            <Badge variant="accent">Book a Demo</Badge>
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
               See how your workflow runs in a single system.
             </h2>
