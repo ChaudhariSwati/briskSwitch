@@ -23,7 +23,27 @@ export function HeroSection() {
     <section className="border-border relative border-b">
       {/* Hero Banner extending behind the transparent navbar */}
       <div className="relative -mt-[74px] overflow-hidden bg-[#fff8ee] pt-[74px] lg:flex lg:min-h-[min(100svh,820px)] lg:items-center">
-        {/* Desktop background team visual (hidden on mobile so text never collides with image) */}
+        {/* Mobile background team visual + readability scrim (lg:hidden so desktop is untouched) */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden lg:hidden">
+          <Image
+            src="/image.png"
+            alt=""
+            fill
+            priority
+            aria-hidden="true"
+            className="object-cover object-[82%_center] opacity-55"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-b from-[#fff8ee]/95 via-[#fff8ee]/75 via-[48%] to-[#fff8ee]/55"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#fff8ee]/80 via-[#fff8ee]/45 to-transparent"
+          />
+        </div>
+
+        {/* Desktop background team visual */}
         <div
           className="pointer-events-none absolute inset-y-0 right-0 hidden w-full lg:block lg:w-[64%] xl:w-[62%]"
           style={{
@@ -118,20 +138,6 @@ export function HeroSection() {
                   <ShieldCheck aria-hidden="true" className="text-accent-ink h-4 w-4 shrink-0" />
                   Zero per-seat SaaS fees
                 </span>
-              </div>
-            </div>
-
-            {/* Mobile-only framed visual zoomed onto the team diamond so no blank margin shows */}
-            <div className="overflow-hidden rounded-2xl border border-[#ff7a00]/15 bg-[#fdf0dd] shadow-[var(--shadow-sm)] lg:hidden">
-              <div className="relative aspect-[16/10] w-full overflow-hidden">
-                <Image
-                  src="/image.png"
-                  alt="Setu Solution engineering team collaborating"
-                  width={1555}
-                  height={1012}
-                  priority
-                  className="h-full w-[165%] max-w-none -translate-x-[39%] object-cover object-right"
-                />
               </div>
             </div>
 
